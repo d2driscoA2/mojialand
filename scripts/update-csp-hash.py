@@ -192,6 +192,8 @@ headers = "".join([
     block('/admin/*', admin_csp, 'DENY') + "  Cache-Control: no-store\n  X-Robots-Tag: noindex, nofollow\n",
     block('/pass/*', pass_csp, 'DENY') + "  Permissions-Policy: %s\n" % pass_pp,
     "/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n",
+    # Voice #77, Security review L1: voice files and the map are data only; a stray HTML file here could run nothing.
+    block('/audio/*', "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'", 'DENY'),
 ])
 (site_dir / '_headers').write_text(headers, encoding='utf-8')
 print('wrote _headers (%s): game sha256-%s, site sha256-%s, pass %s, code link sha256-%s, admin sha256-%s, pass key %s' % (
