@@ -1,0 +1,975 @@
+game,type,text,file,speak
+core,base,Look at the pattern. Tap what comes next.,look-at-the-pattern-tap-what-comes-next,Look at the pattern. Tap what comes next.
+core,base,Tap the box. Watch them bounce. Pick more friends on the side.,tap-the-box-watch-them-bounce-pick-more-friends,Tap the box. Watch them bounce. Pick more friends on the side.
+core,base,Flip two cards. Find two the same.,flip-two-cards-find-two-the-same,Flip two cards. Find two the same.
+core,base,Tap the field. The parade chases the lollipop. Tap plus to add friends. Pause to say bye.,tap-the-field-the-parade-chases-the-lollipop-tap,Tap the field. The parade chases the lollipop. Tap plus to add friends. Pause to say bye.
+core,base,Pick a tool and a color. Draw with your finger. Put your picture on the fridge.,pick-a-tool-and-a-color-draw-with-your-finger-pu,Pick a tool and a color. Draw with your finger. Put your picture on the fridge.
+core,base,Okay. No more how-to cards. Grown-ups can turn them back on.,okay-no-more-how-to-cards-grown-ups-can-turn-the,Okay. No more how-to cards. Grown-ups can turn them back on.
+core,base,Hello! Can you hear me?,hello-can-you-hear-me,Hello! Can you hear me?
+core,cheer,Home sweet home!,home-sweet-home,Home sweet home!
+core,cheer,Halfway there!,halfway-there,Halfway there!
+core,base,what?,what,what?
+core,base,Watch me.,watch-me,Watch me.
+core,base,Tap the box. Watch them bounce.,tap-the-box-watch-them-bounce,Tap the box. Watch them bounce.
+core,command,Tap again to start over,tap-again-to-start-over,Tap again to start over
+core,base,Back to level 1!,back-to-level-1,Back to level 1!
+core,cheer,You are the champion!,you-are-the-champion,You are the champion!
+core,base,"Parade, stop!",parade-stop,"Parade, stop!"
+core,cheer,"Parade, go!",parade-go,"Parade, go!"
+core,base,Bye friend,bye-friend,Bye friend
+core,base,that one,that-one,that one
+core,command,Tap plus to add a friend.,tap-plus-to-add-a-friend,Tap plus to add a friend.
+core,base,Tap the field. The parade chases the lollipop.,tap-the-field-the-parade-chases-the-lollipop,Tap the field. The parade chases the lollipop.
+core,base,Pause. Tap a friend to say bye.,pause-tap-a-friend-to-say-bye,Pause. Tap a friend to say bye.
+core,base,A blank page.,a-blank-page,A blank page.
+core,cheer,The coloring book! Pick a page.,the-coloring-book-pick-a-page,The coloring book! Pick a page.
+core,soft,Clear your drawing?,clear-your-drawing,Clear your drawing?
+core,soft,Draw something first!,draw-something-first,Draw something first!
+core,cheer,In the basket!,in-the-basket,In the basket!
+core,cheer,On the fridge!,on-the-fridge,On the fridge!
+core,soft,The fridge is too full. Throw a drawing away first.,the-fridge-is-too-full-throw-a-drawing-away-firs,The fridge is too full. Throw a drawing away first.
+core,cheer,Keep drawing!,keep-drawing,Keep drawing!
+core,cheer,The fridge!,the-fridge,The fridge!
+core,command,Tap a spot to hang your drawing!,tap-a-spot-to-hang-your-drawing,Tap a spot to hang your drawing!
+core,base,"Draw more, or throw it away?",draw-more-or-throw-it-away,"Draw more, or throw it away?"
+core,soft,Throw it away?,throw-it-away,Throw it away?
+core,base,All gone!,all-gone,All gone!
+core,base,"Drag a drawing here, or tap a drawing.",drag-a-drawing-here-or-tap-a-drawing,"Drag a drawing here, or tap a drawing."
+core,base,Nothing to throw away.,nothing-to-throw-away,Nothing to throw away.
+core,base,Pick a friend and a color for your fridge.,pick-a-friend-and-a-color-for-your-fridge,Pick a friend and a color for your fridge.
+core,command,Pick a crayon and a color.,pick-a-crayon-and-a-color,Pick a crayon and a color.
+core,command,Draw with your finger.,draw-with-your-finger,Draw with your finger.
+core,base,Oops? Tap undo.,oops-tap-undo,Oops? Tap undo.
+core,base,The emoji brush leaves a trail.,the-emoji-brush-leaves-a-trail,The emoji brush leaves a trail.
+core,cheer,Your fridge!,your-fridge,Your fridge!
+core,base,my fridge,my-fridge,my fridge
+core,cheer,You got the bronze medal! Next level!,you-got-the-bronze-medal-next-level,You got the bronze medal! Next level!
+core,cheer,You got the silver medal! Next level!,you-got-the-silver-medal-next-level,You got the silver medal! Next level!
+core,cheer,You got the gold medal! Next level!,you-got-the-gold-medal-next-level,You got the gold medal! Next level!
+core,cheer,You got the trophy! Next level!,you-got-the-trophy-next-level,You got the trophy! Next level!
+core,cheer,You got the gem! Next level!,you-got-the-gem-next-level,You got the gem! Next level!
+core,cheer,You got the crown! Next level!,you-got-the-crown-next-level,You got the crown! Next level!
+core,cheer,You got the bronze medal! And the unicorn badge! New world next!,you-got-the-bronze-medal-and-the-unicorn-badge-n,You got the bronze medal! And the unicorn badge! New world next!
+core,cheer,You got the bronze medal! And the shark badge! New world next!,you-got-the-bronze-medal-and-the-shark-badge-new,You got the bronze medal! And the shark badge! New world next!
+core,cheer,You got the bronze medal! And the puppy badge! New world next!,you-got-the-bronze-medal-and-the-puppy-badge-new,You got the bronze medal! And the puppy badge! New world next!
+core,cheer,You got the bronze medal! And the dragon badge! New world next!,you-got-the-bronze-medal-and-the-dragon-badge-ne,You got the bronze medal! And the dragon badge! New world next!
+core,cheer,You got the bronze medal! And the horse badge! New world next!,you-got-the-bronze-medal-and-the-horse-badge-new,You got the bronze medal! And the horse badge! New world next!
+core,cheer,You got the bronze medal! And the dinosaur badge! New world next!,you-got-the-bronze-medal-and-the-dinosaur-badge,You got the bronze medal! And the dinosaur badge! New world next!
+core,cheer,You got the silver medal! And the unicorn badge! New world next!,you-got-the-silver-medal-and-the-unicorn-badge-n,You got the silver medal! And the unicorn badge! New world next!
+core,cheer,You got the silver medal! And the shark badge! New world next!,you-got-the-silver-medal-and-the-shark-badge-new,You got the silver medal! And the shark badge! New world next!
+core,cheer,You got the silver medal! And the puppy badge! New world next!,you-got-the-silver-medal-and-the-puppy-badge-new,You got the silver medal! And the puppy badge! New world next!
+core,cheer,You got the silver medal! And the dragon badge! New world next!,you-got-the-silver-medal-and-the-dragon-badge-ne,You got the silver medal! And the dragon badge! New world next!
+core,cheer,You got the silver medal! And the horse badge! New world next!,you-got-the-silver-medal-and-the-horse-badge-new,You got the silver medal! And the horse badge! New world next!
+core,cheer,You got the silver medal! And the dinosaur badge! New world next!,you-got-the-silver-medal-and-the-dinosaur-badge,You got the silver medal! And the dinosaur badge! New world next!
+core,cheer,You got the gold medal! And the unicorn badge! New world next!,you-got-the-gold-medal-and-the-unicorn-badge-new,You got the gold medal! And the unicorn badge! New world next!
+core,cheer,You got the gold medal! And the shark badge! New world next!,you-got-the-gold-medal-and-the-shark-badge-new-w,You got the gold medal! And the shark badge! New world next!
+core,cheer,You got the gold medal! And the puppy badge! New world next!,you-got-the-gold-medal-and-the-puppy-badge-new-w,You got the gold medal! And the puppy badge! New world next!
+core,cheer,You got the gold medal! And the dragon badge! New world next!,you-got-the-gold-medal-and-the-dragon-badge-new,You got the gold medal! And the dragon badge! New world next!
+core,cheer,You got the gold medal! And the horse badge! New world next!,you-got-the-gold-medal-and-the-horse-badge-new-w,You got the gold medal! And the horse badge! New world next!
+core,cheer,You got the gold medal! And the dinosaur badge! New world next!,you-got-the-gold-medal-and-the-dinosaur-badge-ne,You got the gold medal! And the dinosaur badge! New world next!
+core,cheer,You got the trophy! And the unicorn badge! New world next!,you-got-the-trophy-and-the-unicorn-badge-new-wor,You got the trophy! And the unicorn badge! New world next!
+core,cheer,You got the trophy! And the shark badge! New world next!,you-got-the-trophy-and-the-shark-badge-new-world,You got the trophy! And the shark badge! New world next!
+core,cheer,You got the trophy! And the puppy badge! New world next!,you-got-the-trophy-and-the-puppy-badge-new-world,You got the trophy! And the puppy badge! New world next!
+core,cheer,You got the trophy! And the dragon badge! New world next!,you-got-the-trophy-and-the-dragon-badge-new-worl,You got the trophy! And the dragon badge! New world next!
+core,cheer,You got the trophy! And the horse badge! New world next!,you-got-the-trophy-and-the-horse-badge-new-world,You got the trophy! And the horse badge! New world next!
+core,cheer,You got the trophy! And the dinosaur badge! New world next!,you-got-the-trophy-and-the-dinosaur-badge-new-wo,You got the trophy! And the dinosaur badge! New world next!
+core,cheer,You got the gem! And the unicorn badge! New world next!,you-got-the-gem-and-the-unicorn-badge-new-world,You got the gem! And the unicorn badge! New world next!
+core,cheer,You got the gem! And the shark badge! New world next!,you-got-the-gem-and-the-shark-badge-new-world-ne,You got the gem! And the shark badge! New world next!
+core,cheer,You got the gem! And the puppy badge! New world next!,you-got-the-gem-and-the-puppy-badge-new-world-ne,You got the gem! And the puppy badge! New world next!
+core,cheer,You got the gem! And the dragon badge! New world next!,you-got-the-gem-and-the-dragon-badge-new-world-n,You got the gem! And the dragon badge! New world next!
+core,cheer,You got the gem! And the horse badge! New world next!,you-got-the-gem-and-the-horse-badge-new-world-ne,You got the gem! And the horse badge! New world next!
+core,cheer,You got the gem! And the dinosaur badge! New world next!,you-got-the-gem-and-the-dinosaur-badge-new-world,You got the gem! And the dinosaur badge! New world next!
+core,cheer,You got the crown! And the unicorn badge! New world next!,you-got-the-crown-and-the-unicorn-badge-new-worl,You got the crown! And the unicorn badge! New world next!
+core,cheer,You got the crown! And the shark badge! New world next!,you-got-the-crown-and-the-shark-badge-new-world,You got the crown! And the shark badge! New world next!
+core,cheer,You got the crown! And the puppy badge! New world next!,you-got-the-crown-and-the-puppy-badge-new-world,You got the crown! And the puppy badge! New world next!
+core,cheer,You got the crown! And the dragon badge! New world next!,you-got-the-crown-and-the-dragon-badge-new-world,You got the crown! And the dragon badge! New world next!
+core,cheer,You got the crown! And the horse badge! New world next!,you-got-the-crown-and-the-horse-badge-new-world,You got the crown! And the horse badge! New world next!
+core,cheer,You got the crown! And the dinosaur badge! New world next!,you-got-the-crown-and-the-dinosaur-badge-new-wor,You got the crown! And the dinosaur badge! New world next!
+core,cheer,You won a bronze medal! Look closely next!,you-won-a-bronze-medal-look-closely-next,You won a bronze medal! Look closely next!
+core,cheer,You won a bronze medal! Bigger board next!,you-won-a-bronze-medal-bigger-board-next,You won a bronze medal! Bigger board next!
+core,cheer,You won a silver medal! Look closely next!,you-won-a-silver-medal-look-closely-next,You won a silver medal! Look closely next!
+core,cheer,You won a silver medal! Bigger board next!,you-won-a-silver-medal-bigger-board-next,You won a silver medal! Bigger board next!
+core,cheer,You won a gold medal! Look closely next!,you-won-a-gold-medal-look-closely-next,You won a gold medal! Look closely next!
+core,cheer,You won a gold medal! Bigger board next!,you-won-a-gold-medal-bigger-board-next,You won a gold medal! Bigger board next!
+core,cheer,You won a trophy! Look closely next!,you-won-a-trophy-look-closely-next,You won a trophy! Look closely next!
+core,cheer,You won a trophy! Bigger board next!,you-won-a-trophy-bigger-board-next,You won a trophy! Bigger board next!
+core,cheer,You won a crown! Look closely next!,you-won-a-crown-look-closely-next,You won a crown! Look closely next!
+core,cheer,You won a crown! Bigger board next!,you-won-a-crown-bigger-board-next,You won a crown! Bigger board next!
+core,cheer,You won a rainbow! Look closely next!,you-won-a-rainbow-look-closely-next,You won a rainbow! Look closely next!
+core,cheer,You won a rainbow! Bigger board next!,you-won-a-rainbow-bigger-board-next,You won a rainbow! Bigger board next!
+core,cheer,You won a diamond! Look closely next!,you-won-a-diamond-look-closely-next,You won a diamond! Look closely next!
+core,cheer,You won a diamond! Bigger board next!,you-won-a-diamond-bigger-board-next,You won a diamond! Bigger board next!
+core,cheer,You won a rocket! Look closely next!,you-won-a-rocket-look-closely-next,You won a rocket! Look closely next!
+core,cheer,You won a rocket! Bigger board next!,you-won-a-rocket-bigger-board-next,You won a rocket! Bigger board next!
+core,cheer,Level 1 done! New friends are coming!,level-1-done-new-friends-are-coming,Level 1 done! New friends are coming!
+core,cheer,Level 2 done! New friends are coming!,level-2-done-new-friends-are-coming,Level 2 done! New friends are coming!
+core,cheer,Level 3 done! New friends are coming!,level-3-done-new-friends-are-coming,Level 3 done! New friends are coming!
+core,cheer,Level 4 done! New friends are coming!,level-4-done-new-friends-are-coming,Level 4 done! New friends are coming!
+core,cheer,Level 5 done! New friends are coming!,level-5-done-new-friends-are-coming,Level 5 done! New friends are coming!
+core,cheer,Level 6 done! New friends are coming!,level-6-done-new-friends-are-coming,Level 6 done! New friends are coming!
+core,cheer,Level 7 done! New friends are coming!,level-7-done-new-friends-are-coming,Level 7 done! New friends are coming!
+core,cheer,Level 8 done! New friends are coming!,level-8-done-new-friends-are-coming,Level 8 done! New friends are coming!
+core,cheer,Level 9 done! New friends are coming!,level-9-done-new-friends-are-coming,Level 9 done! New friends are coming!
+core,cheer,Level 10 done! New friends are coming!,level-10-done-new-friends-are-coming,Level 10 done! New friends are coming!
+core,cheer,Level 11 done! New friends are coming!,level-11-done-new-friends-are-coming,Level 11 done! New friends are coming!
+core,cheer,Level 12 done! New friends are coming!,level-12-done-new-friends-are-coming,Level 12 done! New friends are coming!
+core,cheer,Level 13 done! New friends are coming!,level-13-done-new-friends-are-coming,Level 13 done! New friends are coming!
+core,cheer,Level 14 done! New friends are coming!,level-14-done-new-friends-are-coming,Level 14 done! New friends are coming!
+core,cheer,Level 15 done! New friends are coming!,level-15-done-new-friends-are-coming,Level 15 done! New friends are coming!
+core,cheer,Level 16 done! New friends are coming!,level-16-done-new-friends-are-coming,Level 16 done! New friends are coming!
+core,cheer,Level 17 done! New friends are coming!,level-17-done-new-friends-are-coming,Level 17 done! New friends are coming!
+core,cheer,Level 18 done! New friends are coming!,level-18-done-new-friends-are-coming,Level 18 done! New friends are coming!
+core,cheer,Level 19 done! New friends are coming!,level-19-done-new-friends-are-coming,Level 19 done! New friends are coming!
+core,cheer,Level 20 done! New friends are coming!,level-20-done-new-friends-are-coming,Level 20 done! New friends are coming!
+core,cheer,Level 21 done! New friends are coming!,level-21-done-new-friends-are-coming,Level 21 done! New friends are coming!
+core,cheer,Level 22 done! New friends are coming!,level-22-done-new-friends-are-coming,Level 22 done! New friends are coming!
+core,cheer,Level 23 done! New friends are coming!,level-23-done-new-friends-are-coming,Level 23 done! New friends are coming!
+core,cheer,Level 24 done! New friends are coming!,level-24-done-new-friends-are-coming,Level 24 done! New friends are coming!
+core,base,Crayon,crayon,Crayon
+core,base,Eraser,eraser,Eraser
+core,base,Marker,marker,Marker
+core,base,Pen,pen,Pen
+core,base,Paint brush,paint-brush,Paint brush
+core,base,Sponge,sponge,Sponge
+core,base,Emoji brush,emoji-brush,Emoji brush
+core,base,Rainbow brush,rainbow-brush,Rainbow brush
+core,base,Glitter,glitter,Glitter
+core,base,Sprinkles,sprinkles,Sprinkles
+core,base,Ice cream,ice-cream,Ice cream
+core,base,Waffle cone,waffle-cone,Waffle cone
+core,base,Emoji stamp,emoji-stamp,Emoji stamp
+core,base,purple,purple,purple
+core,base,pink,pink,pink
+core,base,red,red,red
+core,base,orange,orange,orange
+core,base,yellow,yellow,yellow
+core,base,green,green,green
+core,base,blue,blue,blue
+core,base,brown,brown,brown
+core,base,peach,peach,peach
+core,base,black,black,black
+core,base,white,white,white
+core,command,Color the unicorn!,color-the-unicorn,Color the unicorn!
+core,cheer,Yay! You colored the unicorn!,yay-you-colored-the-unicorn,Yay! You colored the unicorn!
+core,command,Color the shark!,color-the-shark,Color the shark!
+core,cheer,Yay! You colored the shark!,yay-you-colored-the-shark,Yay! You colored the shark!
+core,command,Color the puppy!,color-the-puppy,Color the puppy!
+core,cheer,Yay! You colored the puppy!,yay-you-colored-the-puppy,Yay! You colored the puppy!
+core,command,Color the smiley!,color-the-smiley,Color the smiley!
+core,cheer,Yay! You colored the smiley!,yay-you-colored-the-smiley,Yay! You colored the smiley!
+core,command,Color the pizza!,color-the-pizza,Color the pizza!
+core,cheer,Yay! You colored the pizza!,yay-you-colored-the-pizza,Yay! You colored the pizza!
+core,command,Color the star!,color-the-star,Color the star!
+core,cheer,Yay! You colored the star!,yay-you-colored-the-star,Yay! You colored the star!
+core,command,Color the heart!,color-the-heart,Color the heart!
+core,cheer,Yay! You colored the heart!,yay-you-colored-the-heart,Yay! You colored the heart!
+core,command,Color the fish!,color-the-fish,Color the fish!
+core,cheer,Yay! You colored the fish!,yay-you-colored-the-fish,Yay! You colored the fish!
+core,command,Color the house!,color-the-house,Color the house!
+core,cheer,Yay! You colored the house!,yay-you-colored-the-house,Yay! You colored the house!
+core,command,Color the rocket!,color-the-rocket,Color the rocket!
+core,cheer,Yay! You colored the rocket!,yay-you-colored-the-rocket,Yay! You colored the rocket!
+core,command,Color the flower!,color-the-flower,Color the flower!
+core,cheer,Yay! You colored the flower!,yay-you-colored-the-flower,Yay! You colored the flower!
+core,command,Color the butterfly!,color-the-butterfly,Color the butterfly!
+core,cheer,Yay! You colored the butterfly!,yay-you-colored-the-butterfly,Yay! You colored the butterfly!
+core,command,Color the ice cream cone!,color-the-ice-cream-cone,Color the ice cream cone!
+core,cheer,Yay! You colored the ice cream cone!,yay-you-colored-the-ice-cream-cone,Yay! You colored the ice cream cone!
+core,command,Color the double scoop!,color-the-double-scoop,Color the double scoop!
+core,cheer,Yay! You colored the double scoop!,yay-you-colored-the-double-scoop,Yay! You colored the double scoop!
+core,command,Color the ice pop!,color-the-ice-pop,Color the ice pop!
+core,cheer,Yay! You colored the ice pop!,yay-you-colored-the-ice-pop,Yay! You colored the ice pop!
+core,command,Color the sundae!,color-the-sundae,Color the sundae!
+core,cheer,Yay! You colored the sundae!,yay-you-colored-the-sundae,Yay! You colored the sundae!
+core,command,Color the soft serve!,color-the-soft-serve,Color the soft serve!
+core,cheer,Yay! You colored the soft serve!,yay-you-colored-the-soft-serve,Yay! You colored the soft serve!
+core,command,Color the cupcake!,color-the-cupcake,Color the cupcake!
+core,cheer,Yay! You colored the cupcake!,yay-you-colored-the-cupcake,Yay! You colored the cupcake!
+core,command,Color the birthday cupcake!,color-the-birthday-cupcake,Color the birthday cupcake!
+core,cheer,Yay! You colored the birthday cupcake!,yay-you-colored-the-birthday-cupcake,Yay! You colored the birthday cupcake!
+core,command,Color the donut!,color-the-donut,Color the donut!
+core,cheer,Yay! You colored the donut!,yay-you-colored-the-donut,Yay! You colored the donut!
+core,command,Color the birthday cake!,color-the-birthday-cake,Color the birthday cake!
+core,cheer,Yay! You colored the birthday cake!,yay-you-colored-the-birthday-cake,Yay! You colored the birthday cake!
+core,command,Color the lollipop!,color-the-lollipop,Color the lollipop!
+core,cheer,Yay! You colored the lollipop!,yay-you-colored-the-lollipop,Yay! You colored the lollipop!
+core,command,Color the candy!,color-the-candy,Color the candy!
+core,cheer,Yay! You colored the candy!,yay-you-colored-the-candy,Yay! You colored the candy!
+core,command,Color the crown!,color-the-crown,Color the crown!
+core,cheer,Yay! You colored the crown!,yay-you-colored-the-crown,Yay! You colored the crown!
+core,command,Color the diamond!,color-the-diamond,Color the diamond!
+core,cheer,Yay! You colored the diamond!,yay-you-colored-the-diamond,Yay! You colored the diamond!
+core,command,Color the magic wand!,color-the-magic-wand,Color the magic wand!
+core,cheer,Yay! You colored the magic wand!,yay-you-colored-the-magic-wand,Yay! You colored the magic wand!
+core,command,Color the rainbow!,color-the-rainbow,Color the rainbow!
+core,cheer,Yay! You colored the rainbow!,yay-you-colored-the-rainbow,Yay! You colored the rainbow!
+core,command,Color the castle!,color-the-castle,Color the castle!
+core,cheer,Yay! You colored the castle!,yay-you-colored-the-castle,Yay! You colored the castle!
+core,command,Color the mermaid tail!,color-the-mermaid-tail,Color the mermaid tail!
+core,cheer,Yay! You colored the mermaid tail!,yay-you-colored-the-mermaid-tail,Yay! You colored the mermaid tail!
+core,command,Color the dinosaur!,color-the-dinosaur,Color the dinosaur!
+core,cheer,Yay! You colored the dinosaur!,yay-you-colored-the-dinosaur,Yay! You colored the dinosaur!
+core,command,Color the kitty!,color-the-kitty,Color the kitty!
+core,cheer,Yay! You colored the kitty!,yay-you-colored-the-kitty,Yay! You colored the kitty!
+core,command,Color the bunny!,color-the-bunny,Color the bunny!
+core,cheer,Yay! You colored the bunny!,yay-you-colored-the-bunny,Yay! You colored the bunny!
+core,command,Color the owl!,color-the-owl,Color the owl!
+core,cheer,Yay! You colored the owl!,yay-you-colored-the-owl,Yay! You colored the owl!
+core,command,Color the turtle!,color-the-turtle,Color the turtle!
+core,cheer,Yay! You colored the turtle!,yay-you-colored-the-turtle,Yay! You colored the turtle!
+core,command,Color the car!,color-the-car,Color the car!
+core,cheer,Yay! You colored the car!,yay-you-colored-the-car,Yay! You colored the car!
+core,command,Color the sun!,color-the-sun,Color the sun!
+core,cheer,Yay! You colored the sun!,yay-you-colored-the-sun,Yay! You colored the sun!
+core,base,unicorn fridge,unicorn-fridge,unicorn fridge
+core,base,shark fridge,shark-fridge,shark fridge
+core,base,puppy fridge,puppy-fridge,puppy fridge
+core,base,pizza fridge,pizza-fridge,pizza fridge
+core,base,dino fridge,dino-fridge,dino fridge
+core,base,kitty fridge,kitty-fridge,kitty fridge
+core,base,frog fridge,frog-fridge,frog fridge
+core,base,rocket fridge,rocket-fridge,rocket fridge
+core,base,panda fridge,panda-fridge,panda fridge
+core,base,butterfly fridge,butterfly-fridge,butterfly fridge
+core,base,unicorn,unicorn,unicorn
+core,base,dragon,dragon,dragon
+core,base,big dragon,big-dragon,big dragon
+core,base,dinosaur,dinosaur,dinosaur
+core,base,long neck dinosaur,long-neck-dinosaur,long neck dinosaur
+core,base,fairy,fairy,fairy
+core,base,mermaid,mermaid,mermaid
+core,base,superhero,superhero,superhero
+core,base,space monster,space-monster,space monster
+core,base,robot,robot,robot
+core,base,star,star,star
+core,base,rainbow,rainbow,rainbow
+core,base,birthday cake,birthday-cake,birthday cake
+core,base,rocket,rocket,rocket
+core,base,puppy,puppy,puppy
+core,base,dog,dog,dog
+core,base,poodle,poodle,poodle
+core,base,wolf,wolf,wolf
+core,base,fox,fox,fox
+core,base,raccoon,raccoon,raccoon
+core,base,kitty,kitty,kitty
+core,base,cat,cat,cat
+core,base,lion,lion,lion
+core,base,tiger,tiger,tiger
+core,base,big tiger,big-tiger,big tiger
+core,base,leopard,leopard,leopard
+core,base,horse,horse,horse
+core,base,running horse,running-horse,running horse
+core,base,donkey,donkey,donkey
+core,base,zebra,zebra,zebra
+core,base,deer,deer,deer
+core,base,bison,bison,bison
+core,base,cow,cow,cow
+core,base,ox,ox,ox
+core,base,water buffalo,water-buffalo,water buffalo
+core,base,big cow,big-cow,big cow
+core,base,pig,pig,pig
+core,base,big pig,big-pig,big pig
+core,base,boar,boar,boar
+core,base,ram,ram,ram
+core,base,sheep,sheep,sheep
+core,base,goat,goat,goat
+core,base,camel,camel,camel
+core,base,two hump camel,two-hump-camel,two hump camel
+core,base,llama,llama,llama
+core,base,giraffe,giraffe,giraffe
+core,base,elephant,elephant,elephant
+core,base,mammoth,mammoth,mammoth
+core,base,rhino,rhino,rhino
+core,base,hippo,hippo,hippo
+core,base,mouse,mouse,mouse
+core,base,little mouse,little-mouse,little mouse
+core,base,rat,rat,rat
+core,base,hamster,hamster,hamster
+core,base,bunny,bunny,bunny
+core,base,rabbit,rabbit,rabbit
+core,base,chipmunk,chipmunk,chipmunk
+core,base,beaver,beaver,beaver
+core,base,hedgehog,hedgehog,hedgehog
+core,base,bat,bat,bat
+core,base,bear,bear,bear
+core,base,polar bear,polar-bear,polar bear
+core,base,koala,koala,koala
+core,base,panda,panda,panda
+core,base,sloth,sloth,sloth
+core,base,otter,otter,otter
+core,base,skunk,skunk,skunk
+core,base,kangaroo,kangaroo,kangaroo
+core,base,badger,badger,badger
+core,base,monkey,monkey,monkey
+core,base,little monkey,little-monkey,little monkey
+core,base,gorilla,gorilla,gorilla
+core,base,orangutan,orangutan,orangutan
+core,base,chicken,chicken,chicken
+core,base,rooster,rooster,rooster
+core,base,hatching chick,hatching-chick,hatching chick
+core,base,baby chick,baby-chick,baby chick
+core,base,chick,chick,chick
+core,base,bird,bird,bird
+core,base,penguin,penguin,penguin
+core,base,dove,dove,dove
+core,base,eagle,eagle,eagle
+core,base,duck,duck,duck
+core,base,swan,swan,swan
+core,base,owl,owl,owl
+core,base,dodo,dodo,dodo
+core,base,feather,feather,feather
+core,base,flamingo,flamingo,flamingo
+core,base,peacock,peacock,peacock
+core,base,parrot,parrot,parrot
+core,base,blackbird,blackbird,blackbird
+core,base,goose,goose,goose
+core,base,frog,frog,frog
+core,base,crocodile,crocodile,crocodile
+core,base,turtle,turtle,turtle
+core,base,lizard,lizard,lizard
+core,base,snake,snake,snake
+core,base,whale,whale,whale
+core,base,big whale,big-whale,big whale
+core,base,dolphin,dolphin,dolphin
+core,base,seal,seal,seal
+core,base,fish,fish,fish
+core,base,tropical fish,tropical-fish,tropical fish
+core,base,puffer fish,puffer-fish,puffer fish
+core,base,shark,shark,shark
+core,base,octopus,octopus,octopus
+core,base,seashell,seashell,seashell
+core,base,coral,coral,coral
+core,base,jellyfish,jellyfish,jellyfish
+core,base,crab,crab,crab
+core,base,lobster,lobster,lobster
+core,base,shrimp,shrimp,shrimp
+core,base,squid,squid,squid
+core,base,oyster,oyster,oyster
+core,base,snail,snail,snail
+core,base,butterfly,butterfly,butterfly
+core,base,caterpillar,caterpillar,caterpillar
+core,base,ant,ant,ant
+core,base,bee,bee,bee
+core,base,beetle,beetle,beetle
+core,base,ladybug,ladybug,ladybug
+core,base,cricket,cricket,cricket
+core,base,cockroach,cockroach,cockroach
+core,base,spider,spider,spider
+core,base,spider web,spider-web,spider web
+core,base,scorpion,scorpion,scorpion
+core,base,mosquito,mosquito,mosquito
+core,base,fly,fly,fly
+core,base,worm,worm,worm
+core,base,germ,germ,germ
+core,base,bouquet,bouquet,bouquet
+core,base,cherry blossom,cherry-blossom,cherry blossom
+core,base,white flower,white-flower,white flower
+core,base,lotus,lotus,lotus
+core,base,rosette,rosette,rosette
+core,base,rose,rose,rose
+core,base,wilted flower,wilted-flower,wilted flower
+core,base,hibiscus,hibiscus,hibiscus
+core,base,sunflower,sunflower,sunflower
+core,base,daisy,daisy,daisy
+core,base,tulip,tulip,tulip
+core,base,hyacinth,hyacinth,hyacinth
+core,base,seedling,seedling,seedling
+core,base,potted plant,potted-plant,potted plant
+core,base,evergreen tree,evergreen-tree,evergreen tree
+core,base,tree,tree,tree
+core,base,palm tree,palm-tree,palm tree
+core,base,cactus,cactus,cactus
+core,base,wheat,wheat,wheat
+core,base,herb,herb,herb
+core,base,shamrock,shamrock,shamrock
+core,base,four leaf clover,four-leaf-clover,four leaf clover
+core,base,maple leaf,maple-leaf,maple leaf
+core,base,fallen leaves,fallen-leaves,fallen leaves
+core,base,leaf in the wind,leaf-in-the-wind,leaf in the wind
+core,base,mushroom,mushroom,mushroom
+core,base,rock,rock,rock
+core,base,log,log,log
+core,base,apple,apple,apple
+core,base,strawberry,strawberry,strawberry
+core,base,banana,banana,banana
+core,base,carrot,carrot,carrot
+core,base,ice cream,ice-cream-2,ice cream
+core,base,pizza,pizza,pizza
+core,base,soccer ball,soccer-ball,soccer ball
+core,base,basketball,basketball,basketball
+core,base,football,football,football
+core,base,baseball,baseball,baseball
+core,base,softball,softball,softball
+core,base,tennis ball,tennis-ball,tennis ball
+core,base,volleyball,volleyball,volleyball
+core,base,rugby ball,rugby-ball,rugby ball
+core,base,pool ball,pool-ball,pool ball
+core,base,flying disc,flying-disc,flying disc
+core,base,yo-yo,yo-yo,yo-yo
+core,base,ping pong,ping-pong,ping pong
+core,base,badminton,badminton,badminton
+core,base,hockey stick,hockey-stick,hockey stick
+core,base,field hockey,field-hockey,field hockey
+core,base,lacrosse,lacrosse,lacrosse
+core,base,cricket bat,cricket-bat,cricket bat
+core,base,goal net,goal-net,goal net
+core,base,golf flag,golf-flag,golf flag
+core,base,bowling,bowling,bowling
+core,base,boxing glove,boxing-glove,boxing glove
+core,base,karate uniform,karate-uniform,karate uniform
+core,base,skateboard,skateboard,skateboard
+core,base,roller skate,roller-skate,roller skate
+core,base,ice skate,ice-skate,ice skate
+core,base,skis,skis,skis
+core,base,sled,sled,sled
+core,base,curling stone,curling-stone,curling stone
+core,base,bullseye,bullseye,bullseye
+core,base,trophy,trophy,trophy
+core,base,gold medal,gold-medal,gold medal
+core,base,green apple,green-apple,green apple
+core,base,pear,pear,pear
+core,base,lemon,lemon,lemon
+core,base,lime,lime,lime
+core,base,watermelon,watermelon,watermelon
+core,base,grapes,grapes,grapes
+core,base,blueberries,blueberries,blueberries
+core,base,melon,melon,melon
+core,base,cherries,cherries,cherries
+core,base,mango,mango,mango
+core,base,pineapple,pineapple,pineapple
+core,base,coconut,coconut,coconut
+core,base,kiwi,kiwi,kiwi
+core,base,tomato,tomato,tomato
+core,base,corn,corn,corn
+core,base,broccoli,broccoli,broccoli
+core,base,lettuce,lettuce,lettuce
+core,base,cucumber,cucumber,cucumber
+core,base,eggplant,eggplant,eggplant
+core,base,avocado,avocado,avocado
+core,base,green pepper,green-pepper,green pepper
+core,base,hot pepper,hot-pepper,hot pepper
+core,base,potato,potato,potato
+core,base,sweet potato,sweet-potato,sweet potato
+core,base,onion,onion,onion
+core,base,garlic,garlic,garlic
+core,base,pea pod,pea-pod,pea pod
+core,base,beans,beans,beans
+core,base,olive,olive,olive
+core,base,ginger,ginger,ginger
+core,base,brown mushroom,brown-mushroom,brown mushroom
+core,base,happy cat,happy-cat,happy cat
+core,base,grinning cat,grinning-cat,grinning cat
+core,base,laughing cat,laughing-cat,laughing cat
+core,base,heart-eyes cat,heart-eyes-cat,heart-eyes cat
+core,base,smirking cat,smirking-cat,smirking cat
+core,base,kissing cat,kissing-cat,kissing cat
+core,base,surprised cat,surprised-cat,surprised cat
+core,base,crying cat,crying-cat,crying cat
+core,base,grumpy cat,grumpy-cat,grumpy cat
+core,base,see-no-evil monkey,see-no-evil-monkey,see-no-evil monkey
+core,base,hear-no-evil monkey,hear-no-evil-monkey,hear-no-evil monkey
+core,base,speak-no-evil monkey,speak-no-evil-monkey,speak-no-evil monkey
+core,base,monkey face,monkey-face,monkey face
+core,base,puppy face,puppy-face,puppy face
+core,base,big smile,big-smile,big smile
+core,base,happy face,happy-face,happy face
+core,base,smiling eyes,smiling-eyes,smiling eyes
+core,base,beaming face,beaming-face,beaming face
+core,base,laughing face,laughing-face,laughing face
+core,base,dino,dino,dino
+core,cheer,two unicorns!,two-unicorns,two unicorns!
+core,cheer,two dragons!,two-dragons,two dragons!
+core,cheer,two big dragons!,two-big-dragons,two big dragons!
+core,cheer,two dinosaurs!,two-dinosaurs,two dinosaurs!
+core,cheer,two long neck dinosaurs!,two-long-neck-dinosaurs,two long neck dinosaurs!
+core,cheer,two fairys!,two-fairys,two fairies!
+core,cheer,two mermaids!,two-mermaids,two mermaids!
+core,cheer,two superheros!,two-superheros,two superheroes!
+core,cheer,two space monsters!,two-space-monsters,two space monsters!
+core,cheer,two robots!,two-robots,two robots!
+core,cheer,two stars!,two-stars,two stars!
+core,cheer,two rainbows!,two-rainbows,two rainbows!
+core,cheer,two birthday cakes!,two-birthday-cakes,two birthday cakes!
+core,cheer,two rockets!,two-rockets,two rockets!
+core,cheer,two puppys!,two-puppys,two puppies!
+core,cheer,two dogs!,two-dogs,two dogs!
+core,cheer,two poodles!,two-poodles,two poodles!
+core,cheer,two wolfs!,two-wolfs,two wolves!
+core,cheer,two foxs!,two-foxs,two foxes!
+core,cheer,two raccoons!,two-raccoons,two raccoons!
+core,cheer,two kittys!,two-kittys,two kitties!
+core,cheer,two cats!,two-cats,two cats!
+core,cheer,two lions!,two-lions,two lions!
+core,cheer,two tigers!,two-tigers,two tigers!
+core,cheer,two big tigers!,two-big-tigers,two big tigers!
+core,cheer,two leopards!,two-leopards,two leopards!
+core,cheer,two horses!,two-horses,two horses!
+core,cheer,two running horses!,two-running-horses,two running horses!
+core,cheer,two donkeys!,two-donkeys,two donkeys!
+core,cheer,two zebras!,two-zebras,two zebras!
+core,cheer,two deers!,two-deers,two deer!
+core,cheer,two bisons!,two-bisons,two bison!
+core,cheer,two cows!,two-cows,two cows!
+core,cheer,two oxs!,two-oxs,two oxen!
+core,cheer,two water buffalos!,two-water-buffalos,two water buffalos!
+core,cheer,two big cows!,two-big-cows,two big cows!
+core,cheer,two pigs!,two-pigs,two pigs!
+core,cheer,two big pigs!,two-big-pigs,two big pigs!
+core,cheer,two boars!,two-boars,two boars!
+core,cheer,two rams!,two-rams,two rams!
+core,cheer,two sheeps!,two-sheeps,two sheep!
+core,cheer,two goats!,two-goats,two goats!
+core,cheer,two camels!,two-camels,two camels!
+core,cheer,two two hump camels!,two-two-hump-camels,two two hump camels!
+core,cheer,two llamas!,two-llamas,two llamas!
+core,cheer,two giraffes!,two-giraffes,two giraffes!
+core,cheer,two elephants!,two-elephants,two elephants!
+core,cheer,two mammoths!,two-mammoths,two mammoths!
+core,cheer,two rhinos!,two-rhinos,two rhinos!
+core,cheer,two hippos!,two-hippos,two hippos!
+core,cheer,two mouses!,two-mouses,two mice!
+core,cheer,two little mouses!,two-little-mouses,two little mice!
+core,cheer,two rats!,two-rats,two rats!
+core,cheer,two hamsters!,two-hamsters,two hamsters!
+core,cheer,two bunnys!,two-bunnys,two bunnies!
+core,cheer,two rabbits!,two-rabbits,two rabbits!
+core,cheer,two chipmunks!,two-chipmunks,two chipmunks!
+core,cheer,two beavers!,two-beavers,two beavers!
+core,cheer,two hedgehogs!,two-hedgehogs,two hedgehogs!
+core,cheer,two bats!,two-bats,two bats!
+core,cheer,two bears!,two-bears,two bears!
+core,cheer,two polar bears!,two-polar-bears,two polar bears!
+core,cheer,two koalas!,two-koalas,two koalas!
+core,cheer,two pandas!,two-pandas,two pandas!
+core,cheer,two sloths!,two-sloths,two sloths!
+core,cheer,two otters!,two-otters,two otters!
+core,cheer,two skunks!,two-skunks,two skunks!
+core,cheer,two kangaroos!,two-kangaroos,two kangaroos!
+core,cheer,two badgers!,two-badgers,two badgers!
+core,cheer,two monkeys!,two-monkeys,two monkeys!
+core,cheer,two little monkeys!,two-little-monkeys,two little monkeys!
+core,cheer,two gorillas!,two-gorillas,two gorillas!
+core,cheer,two orangutans!,two-orangutans,two orangutans!
+core,cheer,two chickens!,two-chickens,two chickens!
+core,cheer,two roosters!,two-roosters,two roosters!
+core,cheer,two hatching chicks!,two-hatching-chicks,two hatching chicks!
+core,cheer,two baby chicks!,two-baby-chicks,two baby chicks!
+core,cheer,two chicks!,two-chicks,two chicks!
+core,cheer,two birds!,two-birds,two birds!
+core,cheer,two penguins!,two-penguins,two penguins!
+core,cheer,two doves!,two-doves,two doves!
+core,cheer,two eagles!,two-eagles,two eagles!
+core,cheer,two ducks!,two-ducks,two ducks!
+core,cheer,two swans!,two-swans,two swans!
+core,cheer,two owls!,two-owls,two owls!
+core,cheer,two dodos!,two-dodos,two dodos!
+core,cheer,two feathers!,two-feathers,two feathers!
+core,cheer,two flamingos!,two-flamingos,two flamingos!
+core,cheer,two peacocks!,two-peacocks,two peacocks!
+core,cheer,two parrots!,two-parrots,two parrots!
+core,cheer,two blackbirds!,two-blackbirds,two blackbirds!
+core,cheer,two gooses!,two-gooses,two geese!
+core,cheer,two frogs!,two-frogs,two frogs!
+core,cheer,two crocodiles!,two-crocodiles,two crocodiles!
+core,cheer,two turtles!,two-turtles,two turtles!
+core,cheer,two lizards!,two-lizards,two lizards!
+core,cheer,two snakes!,two-snakes,two snakes!
+core,cheer,two whales!,two-whales,two whales!
+core,cheer,two big whales!,two-big-whales,two big whales!
+core,cheer,two dolphins!,two-dolphins,two dolphins!
+core,cheer,two seals!,two-seals,two seals!
+core,cheer,two fishs!,two-fishs,two fish!
+core,cheer,two tropical fishs!,two-tropical-fishs,two tropical fish!
+core,cheer,two puffer fishs!,two-puffer-fishs,two puffer fish!
+core,cheer,two sharks!,two-sharks,two sharks!
+core,cheer,two octopuss!,two-octopuss,two octopuses!
+core,cheer,two seashells!,two-seashells,two seashells!
+core,cheer,two corals!,two-corals,two corals!
+core,cheer,two jellyfishs!,two-jellyfishs,two jellyfish!
+core,cheer,two crabs!,two-crabs,two crabs!
+core,cheer,two lobsters!,two-lobsters,two lobsters!
+core,cheer,two shrimps!,two-shrimps,two shrimp!
+core,cheer,two squids!,two-squids,two squid!
+core,cheer,two oysters!,two-oysters,two oysters!
+core,cheer,two snails!,two-snails,two snails!
+core,cheer,two butterflys!,two-butterflys,two butterflies!
+core,cheer,two caterpillars!,two-caterpillars,two caterpillars!
+core,cheer,two ants!,two-ants,two ants!
+core,cheer,two bees!,two-bees,two bees!
+core,cheer,two beetles!,two-beetles,two beetles!
+core,cheer,two ladybugs!,two-ladybugs,two ladybugs!
+core,cheer,two crickets!,two-crickets,two crickets!
+core,cheer,two cockroachs!,two-cockroachs,two cockroaches!
+core,cheer,two spiders!,two-spiders,two spiders!
+core,cheer,two spider webs!,two-spider-webs,two spider webs!
+core,cheer,two scorpions!,two-scorpions,two scorpions!
+core,cheer,two mosquitos!,two-mosquitos,two mosquitos!
+core,cheer,two flys!,two-flys,two flies!
+core,cheer,two worms!,two-worms,two worms!
+core,cheer,two germs!,two-germs,two germs!
+core,cheer,two bouquets!,two-bouquets,two bouquets!
+core,cheer,two cherry blossoms!,two-cherry-blossoms,two cherry blossoms!
+core,cheer,two white flowers!,two-white-flowers,two white flowers!
+core,cheer,two lotuss!,two-lotuss,two lotuses!
+core,cheer,two rosettes!,two-rosettes,two rosettes!
+core,cheer,two roses!,two-roses,two roses!
+core,cheer,two wilted flowers!,two-wilted-flowers,two wilted flowers!
+core,cheer,two hibiscuss!,two-hibiscuss,two hibiscuses!
+core,cheer,two sunflowers!,two-sunflowers,two sunflowers!
+core,cheer,two daisys!,two-daisys,two daisies!
+core,cheer,two tulips!,two-tulips,two tulips!
+core,cheer,two hyacinths!,two-hyacinths,two hyacinths!
+core,cheer,two seedlings!,two-seedlings,two seedlings!
+core,cheer,two potted plants!,two-potted-plants,two potted plants!
+core,cheer,two evergreen trees!,two-evergreen-trees,two evergreen trees!
+core,cheer,two trees!,two-trees,two trees!
+core,cheer,two palm trees!,two-palm-trees,two palm trees!
+core,cheer,two cactuss!,two-cactuss,two cactuses!
+core,cheer,two wheats!,two-wheats,two wheats!
+core,cheer,two herbs!,two-herbs,two herbs!
+core,cheer,two shamrocks!,two-shamrocks,two shamrocks!
+core,cheer,two four leaf clovers!,two-four-leaf-clovers,two four leaf clovers!
+core,cheer,two maple leafs!,two-maple-leafs,two maple leaves!
+core,cheer,two fallen leavess!,two-fallen-leavess,two fallen leaves!
+core,cheer,two leaf in the winds!,two-leaf-in-the-winds,two leaves in the wind!
+core,cheer,two mushrooms!,two-mushrooms,two mushrooms!
+core,cheer,two rocks!,two-rocks,two rocks!
+core,cheer,two logs!,two-logs,two logs!
+core,cheer,two apples!,two-apples,two apples!
+core,cheer,two strawberrys!,two-strawberrys,two strawberries!
+core,cheer,two bananas!,two-bananas,two bananas!
+core,cheer,two carrots!,two-carrots,two carrots!
+core,cheer,two ice creams!,two-ice-creams,two ice creams!
+core,cheer,two pizzas!,two-pizzas,two pizzas!
+core,cheer,two soccer balls!,two-soccer-balls,two soccer balls!
+core,cheer,two basketballs!,two-basketballs,two basketballs!
+core,cheer,two footballs!,two-footballs,two footballs!
+core,cheer,two baseballs!,two-baseballs,two baseballs!
+core,cheer,two softballs!,two-softballs,two softballs!
+core,cheer,two tennis balls!,two-tennis-balls,two tennis balls!
+core,cheer,two volleyballs!,two-volleyballs,two volleyballs!
+core,cheer,two rugby balls!,two-rugby-balls,two rugby balls!
+core,cheer,two pool balls!,two-pool-balls,two pool balls!
+core,cheer,two flying discs!,two-flying-discs,two flying discs!
+core,cheer,two yo-yos!,two-yo-yos,two yo-yos!
+core,cheer,two ping pongs!,two-ping-pongs,two ping pongs!
+core,cheer,two badmintons!,two-badmintons,two badmintons!
+core,cheer,two hockey sticks!,two-hockey-sticks,two hockey sticks!
+core,cheer,two field hockeys!,two-field-hockeys,two field hockeys!
+core,cheer,two lacrosses!,two-lacrosses,two lacrosses!
+core,cheer,two cricket bats!,two-cricket-bats,two cricket bats!
+core,cheer,two goal nets!,two-goal-nets,two goal nets!
+core,cheer,two golf flags!,two-golf-flags,two golf flags!
+core,cheer,two bowlings!,two-bowlings,two bowlings!
+core,cheer,two boxing gloves!,two-boxing-gloves,two boxing gloves!
+core,cheer,two karate uniforms!,two-karate-uniforms,two karate uniforms!
+core,cheer,two skateboards!,two-skateboards,two skateboards!
+core,cheer,two roller skates!,two-roller-skates,two roller skates!
+core,cheer,two ice skates!,two-ice-skates,two ice skates!
+core,cheer,two skiss!,two-skiss,two skis!
+core,cheer,two sleds!,two-sleds,two sleds!
+core,cheer,two curling stones!,two-curling-stones,two curling stones!
+core,cheer,two bullseyes!,two-bullseyes,two bullseyes!
+core,cheer,two trophys!,two-trophys,two trophies!
+core,cheer,two gold medals!,two-gold-medals,two gold medals!
+core,cheer,two green apples!,two-green-apples,two green apples!
+core,cheer,two pears!,two-pears,two pears!
+core,cheer,two oranges!,two-oranges,two oranges!
+core,cheer,two lemons!,two-lemons,two lemons!
+core,cheer,two limes!,two-limes,two limes!
+core,cheer,two watermelons!,two-watermelons,two watermelons!
+core,cheer,two grapess!,two-grapess,two grapes!
+core,cheer,two blueberriess!,two-blueberriess,two blueberries!
+core,cheer,two melons!,two-melons,two melons!
+core,cheer,two cherriess!,two-cherriess,two cherries!
+core,cheer,two peachs!,two-peachs,two peaches!
+core,cheer,two mangos!,two-mangos,two mangoes!
+core,cheer,two pineapples!,two-pineapples,two pineapples!
+core,cheer,two coconuts!,two-coconuts,two coconuts!
+core,cheer,two kiwis!,two-kiwis,two kiwis!
+core,cheer,two tomatos!,two-tomatos,two tomatoes!
+core,cheer,two corns!,two-corns,two corn!
+core,cheer,two broccolis!,two-broccolis,two broccoli!
+core,cheer,two lettuces!,two-lettuces,two lettuces!
+core,cheer,two cucumbers!,two-cucumbers,two cucumbers!
+core,cheer,two eggplants!,two-eggplants,two eggplants!
+core,cheer,two avocados!,two-avocados,two avocados!
+core,cheer,two green peppers!,two-green-peppers,two green peppers!
+core,cheer,two hot peppers!,two-hot-peppers,two hot peppers!
+core,cheer,two potatos!,two-potatos,two potatoes!
+core,cheer,two sweet potatos!,two-sweet-potatos,two sweet potatoes!
+core,cheer,two onions!,two-onions,two onions!
+core,cheer,two garlics!,two-garlics,two garlics!
+core,cheer,two pea pods!,two-pea-pods,two pea pods!
+core,cheer,two beanss!,two-beanss,two beans!
+core,cheer,two olives!,two-olives,two olives!
+core,cheer,two gingers!,two-gingers,two gingers!
+core,cheer,two brown mushrooms!,two-brown-mushrooms,two brown mushrooms!
+core,cheer,two happy cats!,two-happy-cats,two happy cats!
+core,cheer,two grinning cats!,two-grinning-cats,two grinning cats!
+core,cheer,two laughing cats!,two-laughing-cats,two laughing cats!
+core,cheer,two heart-eyes cats!,two-heart-eyes-cats,two heart-eyes cats!
+core,cheer,two smirking cats!,two-smirking-cats,two smirking cats!
+core,cheer,two kissing cats!,two-kissing-cats,two kissing cats!
+core,cheer,two surprised cats!,two-surprised-cats,two surprised cats!
+core,cheer,two crying cats!,two-crying-cats,two crying cats!
+core,cheer,two grumpy cats!,two-grumpy-cats,two grumpy cats!
+core,cheer,two see-no-evil monkeys!,two-see-no-evil-monkeys,two see-no-evil monkeys!
+core,cheer,two hear-no-evil monkeys!,two-hear-no-evil-monkeys,two hear-no-evil monkeys!
+core,cheer,two speak-no-evil monkeys!,two-speak-no-evil-monkeys,two speak-no-evil monkeys!
+core,cheer,two monkey faces!,two-monkey-faces,two monkey faces!
+core,cheer,two puppy faces!,two-puppy-faces,two puppy faces!
+core,cheer,two big smiles!,two-big-smiles,two big smiles!
+core,cheer,two happy faces!,two-happy-faces,two happy faces!
+core,cheer,two smiling eyess!,two-smiling-eyess,two smiling eyes!
+core,cheer,two beaming faces!,two-beaming-faces,two beaming faces!
+core,cheer,two laughing faces!,two-laughing-faces,two laughing faces!
+core,cheer,two dinos!,two-dinos,two dinos!
+core,base,Bye unicorn,bye-unicorn,Bye unicorn
+core,base,Bye dragon,bye-dragon,Bye dragon
+core,base,Bye big dragon,bye-big-dragon,Bye big dragon
+core,base,Bye dinosaur,bye-dinosaur,Bye dinosaur
+core,base,Bye long neck dinosaur,bye-long-neck-dinosaur,Bye long neck dinosaur
+core,base,Bye fairy,bye-fairy,Bye fairy
+core,base,Bye mermaid,bye-mermaid,Bye mermaid
+core,base,Bye superhero,bye-superhero,Bye superhero
+core,base,Bye space monster,bye-space-monster,Bye space monster
+core,base,Bye robot,bye-robot,Bye robot
+core,base,Bye star,bye-star,Bye star
+core,base,Bye rainbow,bye-rainbow,Bye rainbow
+core,base,Bye birthday cake,bye-birthday-cake,Bye birthday cake
+core,base,Bye rocket,bye-rocket,Bye rocket
+core,base,Bye puppy,bye-puppy,Bye puppy
+core,base,Bye dog,bye-dog,Bye dog
+core,base,Bye poodle,bye-poodle,Bye poodle
+core,base,Bye wolf,bye-wolf,Bye wolf
+core,base,Bye fox,bye-fox,Bye fox
+core,base,Bye raccoon,bye-raccoon,Bye raccoon
+core,base,Bye kitty,bye-kitty,Bye kitty
+core,base,Bye cat,bye-cat,Bye cat
+core,base,Bye lion,bye-lion,Bye lion
+core,base,Bye tiger,bye-tiger,Bye tiger
+core,base,Bye big tiger,bye-big-tiger,Bye big tiger
+core,base,Bye leopard,bye-leopard,Bye leopard
+core,base,Bye horse,bye-horse,Bye horse
+core,base,Bye running horse,bye-running-horse,Bye running horse
+core,base,Bye donkey,bye-donkey,Bye donkey
+core,base,Bye zebra,bye-zebra,Bye zebra
+core,base,Bye deer,bye-deer,Bye deer
+core,base,Bye bison,bye-bison,Bye bison
+core,base,Bye cow,bye-cow,Bye cow
+core,base,Bye ox,bye-ox,Bye ox
+core,base,Bye water buffalo,bye-water-buffalo,Bye water buffalo
+core,base,Bye big cow,bye-big-cow,Bye big cow
+core,base,Bye pig,bye-pig,Bye pig
+core,base,Bye big pig,bye-big-pig,Bye big pig
+core,base,Bye boar,bye-boar,Bye boar
+core,base,Bye ram,bye-ram,Bye ram
+core,base,Bye sheep,bye-sheep,Bye sheep
+core,base,Bye goat,bye-goat,Bye goat
+core,base,Bye camel,bye-camel,Bye camel
+core,base,Bye two hump camel,bye-two-hump-camel,Bye two hump camel
+core,base,Bye llama,bye-llama,Bye llama
+core,base,Bye giraffe,bye-giraffe,Bye giraffe
+core,base,Bye elephant,bye-elephant,Bye elephant
+core,base,Bye mammoth,bye-mammoth,Bye mammoth
+core,base,Bye rhino,bye-rhino,Bye rhino
+core,base,Bye hippo,bye-hippo,Bye hippo
+core,base,Bye mouse,bye-mouse,Bye mouse
+core,base,Bye little mouse,bye-little-mouse,Bye little mouse
+core,base,Bye rat,bye-rat,Bye rat
+core,base,Bye hamster,bye-hamster,Bye hamster
+core,base,Bye bunny,bye-bunny,Bye bunny
+core,base,Bye rabbit,bye-rabbit,Bye rabbit
+core,base,Bye chipmunk,bye-chipmunk,Bye chipmunk
+core,base,Bye beaver,bye-beaver,Bye beaver
+core,base,Bye hedgehog,bye-hedgehog,Bye hedgehog
+core,base,Bye bat,bye-bat,Bye bat
+core,base,Bye bear,bye-bear,Bye bear
+core,base,Bye polar bear,bye-polar-bear,Bye polar bear
+core,base,Bye koala,bye-koala,Bye koala
+core,base,Bye panda,bye-panda,Bye panda
+core,base,Bye sloth,bye-sloth,Bye sloth
+core,base,Bye otter,bye-otter,Bye otter
+core,base,Bye skunk,bye-skunk,Bye skunk
+core,base,Bye kangaroo,bye-kangaroo,Bye kangaroo
+core,base,Bye badger,bye-badger,Bye badger
+core,base,Bye monkey,bye-monkey,Bye monkey
+core,base,Bye little monkey,bye-little-monkey,Bye little monkey
+core,base,Bye gorilla,bye-gorilla,Bye gorilla
+core,base,Bye orangutan,bye-orangutan,Bye orangutan
+core,base,Bye chicken,bye-chicken,Bye chicken
+core,base,Bye rooster,bye-rooster,Bye rooster
+core,base,Bye hatching chick,bye-hatching-chick,Bye hatching chick
+core,base,Bye baby chick,bye-baby-chick,Bye baby chick
+core,base,Bye chick,bye-chick,Bye chick
+core,base,Bye bird,bye-bird,Bye bird
+core,base,Bye penguin,bye-penguin,Bye penguin
+core,base,Bye dove,bye-dove,Bye dove
+core,base,Bye eagle,bye-eagle,Bye eagle
+core,base,Bye duck,bye-duck,Bye duck
+core,base,Bye swan,bye-swan,Bye swan
+core,base,Bye owl,bye-owl,Bye owl
+core,base,Bye dodo,bye-dodo,Bye dodo
+core,base,Bye feather,bye-feather,Bye feather
+core,base,Bye flamingo,bye-flamingo,Bye flamingo
+core,base,Bye peacock,bye-peacock,Bye peacock
+core,base,Bye parrot,bye-parrot,Bye parrot
+core,base,Bye blackbird,bye-blackbird,Bye blackbird
+core,base,Bye goose,bye-goose,Bye goose
+core,base,Bye frog,bye-frog,Bye frog
+core,base,Bye crocodile,bye-crocodile,Bye crocodile
+core,base,Bye turtle,bye-turtle,Bye turtle
+core,base,Bye lizard,bye-lizard,Bye lizard
+core,base,Bye snake,bye-snake,Bye snake
+core,base,Bye whale,bye-whale,Bye whale
+core,base,Bye big whale,bye-big-whale,Bye big whale
+core,base,Bye dolphin,bye-dolphin,Bye dolphin
+core,base,Bye seal,bye-seal,Bye seal
+core,base,Bye fish,bye-fish,Bye fish
+core,base,Bye tropical fish,bye-tropical-fish,Bye tropical fish
+core,base,Bye puffer fish,bye-puffer-fish,Bye puffer fish
+core,base,Bye shark,bye-shark,Bye shark
+core,base,Bye octopus,bye-octopus,Bye octopus
+core,base,Bye seashell,bye-seashell,Bye seashell
+core,base,Bye coral,bye-coral,Bye coral
+core,base,Bye jellyfish,bye-jellyfish,Bye jellyfish
+core,base,Bye crab,bye-crab,Bye crab
+core,base,Bye lobster,bye-lobster,Bye lobster
+core,base,Bye shrimp,bye-shrimp,Bye shrimp
+core,base,Bye squid,bye-squid,Bye squid
+core,base,Bye oyster,bye-oyster,Bye oyster
+core,base,Bye snail,bye-snail,Bye snail
+core,base,Bye butterfly,bye-butterfly,Bye butterfly
+core,base,Bye caterpillar,bye-caterpillar,Bye caterpillar
+core,base,Bye ant,bye-ant,Bye ant
+core,base,Bye bee,bye-bee,Bye bee
+core,base,Bye beetle,bye-beetle,Bye beetle
+core,base,Bye ladybug,bye-ladybug,Bye ladybug
+core,base,Bye cricket,bye-cricket,Bye cricket
+core,base,Bye cockroach,bye-cockroach,Bye cockroach
+core,base,Bye spider,bye-spider,Bye spider
+core,base,Bye spider web,bye-spider-web,Bye spider web
+core,base,Bye scorpion,bye-scorpion,Bye scorpion
+core,base,Bye mosquito,bye-mosquito,Bye mosquito
+core,base,Bye fly,bye-fly,Bye fly
+core,base,Bye worm,bye-worm,Bye worm
+core,base,Bye germ,bye-germ,Bye germ
+core,base,Bye bouquet,bye-bouquet,Bye bouquet
+core,base,Bye cherry blossom,bye-cherry-blossom,Bye cherry blossom
+core,base,Bye white flower,bye-white-flower,Bye white flower
+core,base,Bye lotus,bye-lotus,Bye lotus
+core,base,Bye rosette,bye-rosette,Bye rosette
+core,base,Bye rose,bye-rose,Bye rose
+core,base,Bye wilted flower,bye-wilted-flower,Bye wilted flower
+core,base,Bye hibiscus,bye-hibiscus,Bye hibiscus
+core,base,Bye sunflower,bye-sunflower,Bye sunflower
+core,base,Bye daisy,bye-daisy,Bye daisy
+core,base,Bye tulip,bye-tulip,Bye tulip
+core,base,Bye hyacinth,bye-hyacinth,Bye hyacinth
+core,base,Bye seedling,bye-seedling,Bye seedling
+core,base,Bye potted plant,bye-potted-plant,Bye potted plant
+core,base,Bye evergreen tree,bye-evergreen-tree,Bye evergreen tree
+core,base,Bye tree,bye-tree,Bye tree
+core,base,Bye palm tree,bye-palm-tree,Bye palm tree
+core,base,Bye cactus,bye-cactus,Bye cactus
+core,base,Bye wheat,bye-wheat,Bye wheat
+core,base,Bye herb,bye-herb,Bye herb
+core,base,Bye shamrock,bye-shamrock,Bye shamrock
+core,base,Bye four leaf clover,bye-four-leaf-clover,Bye four leaf clover
+core,base,Bye maple leaf,bye-maple-leaf,Bye maple leaf
+core,base,Bye fallen leaves,bye-fallen-leaves,Bye fallen leaves
+core,base,Bye leaf in the wind,bye-leaf-in-the-wind,Bye leaf in the wind
+core,base,Bye mushroom,bye-mushroom,Bye mushroom
+core,base,Bye rock,bye-rock,Bye rock
+core,base,Bye log,bye-log,Bye log
+core,base,Bye apple,bye-apple,Bye apple
+core,base,Bye strawberry,bye-strawberry,Bye strawberry
+core,base,Bye banana,bye-banana,Bye banana
+core,base,Bye carrot,bye-carrot,Bye carrot
+core,base,Bye ice cream,bye-ice-cream,Bye ice cream
+core,base,Bye pizza,bye-pizza,Bye pizza
+core,base,Bye soccer ball,bye-soccer-ball,Bye soccer ball
+core,base,Bye basketball,bye-basketball,Bye basketball
+core,base,Bye football,bye-football,Bye football
+core,base,Bye baseball,bye-baseball,Bye baseball
+core,base,Bye softball,bye-softball,Bye softball
+core,base,Bye tennis ball,bye-tennis-ball,Bye tennis ball
+core,base,Bye volleyball,bye-volleyball,Bye volleyball
+core,base,Bye rugby ball,bye-rugby-ball,Bye rugby ball
+core,base,Bye pool ball,bye-pool-ball,Bye pool ball
+core,base,Bye flying disc,bye-flying-disc,Bye flying disc
+core,base,Bye yo-yo,bye-yo-yo,Bye yo-yo
+core,base,Bye ping pong,bye-ping-pong,Bye ping pong
+core,base,Bye badminton,bye-badminton,Bye badminton
+core,base,Bye hockey stick,bye-hockey-stick,Bye hockey stick
+core,base,Bye field hockey,bye-field-hockey,Bye field hockey
+core,base,Bye lacrosse,bye-lacrosse,Bye lacrosse
+core,base,Bye cricket bat,bye-cricket-bat,Bye cricket bat
+core,base,Bye goal net,bye-goal-net,Bye goal net
+core,base,Bye golf flag,bye-golf-flag,Bye golf flag
+core,base,Bye bowling,bye-bowling,Bye bowling
+core,base,Bye boxing glove,bye-boxing-glove,Bye boxing glove
+core,base,Bye karate uniform,bye-karate-uniform,Bye karate uniform
+core,base,Bye skateboard,bye-skateboard,Bye skateboard
+core,base,Bye roller skate,bye-roller-skate,Bye roller skate
+core,base,Bye ice skate,bye-ice-skate,Bye ice skate
+core,base,Bye skis,bye-skis,Bye skis
+core,base,Bye sled,bye-sled,Bye sled
+core,base,Bye curling stone,bye-curling-stone,Bye curling stone
+core,base,Bye bullseye,bye-bullseye,Bye bullseye
+core,base,Bye trophy,bye-trophy,Bye trophy
+core,base,Bye gold medal,bye-gold-medal,Bye gold medal
+core,base,Bye green apple,bye-green-apple,Bye green apple
+core,base,Bye pear,bye-pear,Bye pear
+core,base,Bye orange,bye-orange,Bye orange
+core,base,Bye lemon,bye-lemon,Bye lemon
+core,base,Bye lime,bye-lime,Bye lime
+core,base,Bye watermelon,bye-watermelon,Bye watermelon
+core,base,Bye grapes,bye-grapes,Bye grapes
+core,base,Bye blueberries,bye-blueberries,Bye blueberries
+core,base,Bye melon,bye-melon,Bye melon
+core,base,Bye cherries,bye-cherries,Bye cherries
+core,base,Bye peach,bye-peach,Bye peach
+core,base,Bye mango,bye-mango,Bye mango
+core,base,Bye pineapple,bye-pineapple,Bye pineapple
+core,base,Bye coconut,bye-coconut,Bye coconut
+core,base,Bye kiwi,bye-kiwi,Bye kiwi
+core,base,Bye tomato,bye-tomato,Bye tomato
+core,base,Bye corn,bye-corn,Bye corn
+core,base,Bye broccoli,bye-broccoli,Bye broccoli
+core,base,Bye lettuce,bye-lettuce,Bye lettuce
+core,base,Bye cucumber,bye-cucumber,Bye cucumber
+core,base,Bye eggplant,bye-eggplant,Bye eggplant
+core,base,Bye avocado,bye-avocado,Bye avocado
+core,base,Bye green pepper,bye-green-pepper,Bye green pepper
+core,base,Bye hot pepper,bye-hot-pepper,Bye hot pepper
+core,base,Bye potato,bye-potato,Bye potato
+core,base,Bye sweet potato,bye-sweet-potato,Bye sweet potato
+core,base,Bye onion,bye-onion,Bye onion
+core,base,Bye garlic,bye-garlic,Bye garlic
+core,base,Bye pea pod,bye-pea-pod,Bye pea pod
+core,base,Bye beans,bye-beans,Bye beans
+core,base,Bye olive,bye-olive,Bye olive
+core,base,Bye ginger,bye-ginger,Bye ginger
+core,base,Bye brown mushroom,bye-brown-mushroom,Bye brown mushroom
+core,base,Bye happy cat,bye-happy-cat,Bye happy cat
+core,base,Bye grinning cat,bye-grinning-cat,Bye grinning cat
+core,base,Bye laughing cat,bye-laughing-cat,Bye laughing cat
+core,base,Bye heart-eyes cat,bye-heart-eyes-cat,Bye heart-eyes cat
+core,base,Bye smirking cat,bye-smirking-cat,Bye smirking cat
+core,base,Bye kissing cat,bye-kissing-cat,Bye kissing cat
+core,base,Bye surprised cat,bye-surprised-cat,Bye surprised cat
+core,base,Bye crying cat,bye-crying-cat,Bye crying cat
+core,base,Bye grumpy cat,bye-grumpy-cat,Bye grumpy cat
+core,base,Bye see-no-evil monkey,bye-see-no-evil-monkey,Bye see-no-evil monkey
+core,base,Bye hear-no-evil monkey,bye-hear-no-evil-monkey,Bye hear-no-evil monkey
+core,base,Bye speak-no-evil monkey,bye-speak-no-evil-monkey,Bye speak-no-evil monkey
+core,base,Bye monkey face,bye-monkey-face,Bye monkey face
+core,base,Bye puppy face,bye-puppy-face,Bye puppy face
+core,base,Bye big smile,bye-big-smile,Bye big smile
+core,base,Bye happy face,bye-happy-face,Bye happy face
+core,base,Bye smiling eyes,bye-smiling-eyes,Bye smiling eyes
+core,base,Bye beaming face,bye-beaming-face,Bye beaming face
+core,base,Bye laughing face,bye-laughing-face,Bye laughing face
+core,base,Bye dino,bye-dino,Bye dino
