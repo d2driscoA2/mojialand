@@ -1905,7 +1905,7 @@ for (const [w, h, name] of [[375, 667, 'se'], [820, 1180, 'ipad']]) {
   const vmap = JSON.parse(fs.readFileSync(path.join(site, 'audio', 'voice.json'), 'utf8'));
   const missing = []; let n = 0;
   for (const g of Object.keys(vmap)) for (const t of Object.keys(vmap[g])) { n++; if (!fs.existsSync(path.join(site, 'audio', g, vmap[g][t] + '.m4a'))) missing.push(g + ': ' + t); }
-  check('#77 voice: voice.json maps 1194 lines and every file exists', n === 1194 && missing.length === 0, n + ' ' + missing.join(' | '));
+  check('#77 voice: voice.json maps 1196 lines and every file exists', n === 1196 && missing.length === 0, n + ' ' + missing.join(' | '));
   const pt = fs.readFileSync(path.join(site, 'play', 'index.html'), 'utf8');
   check('#77 time\'s up: the new kind wording, with its voice file', /<small>All done for now!<\/small>Can you please find a grown-up\?/.test(pt) && !/Go get a grown-up/.test(pt) && !!(vmap.core && vmap.core['All done for now! Can you please find a grown-up?']));
 }
@@ -1927,7 +1927,7 @@ for (const [w, h, name] of [[375, 667, 'se'], [820, 1180, 'ipad']]) {
   await page.click('[data-go="pattern"]').catch(() => {}); await page.waitForSelector('#s-pattern:not(.hidden)'); await page.waitForTimeout(300);
   { const before = page.reqs.length; await page.click('#psay'); await page.waitForTimeout(500);
     const got = page.reqs.slice(before).filter((u) => /\/audio\/core\//.test(u));
-    check('#77 older games: Pattern Say it joins name files and the what? file', got.includes(base + '/audio/core/what.m4a'), got.join(' ')); }
+    check('#77 older games: Pattern Say it joins name files and asks the gap question (Danny, December 11)', got.some((u) => /\/audio\/core\/what-friend-(comes-next|goes-in-the-blank)\.m4a$/.test(u)), got.join(' ')); }
   check('#77 default: no CSP violations or errors', page.csp.length === 0 && page.errors.length === 0, page.csp.concat(page.errors).join(' | '));
   await ctx.close();
 }
