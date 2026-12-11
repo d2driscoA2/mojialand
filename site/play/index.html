@@ -1209,8 +1209,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* ---------- settings + storage ---------- */
 const store={get(k,d){try{const v=localStorage.getItem('mojia.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('mojia.'+k,JSON.stringify(v))}catch(e){}}};
-/* Voice on by default (Danny, November 19, board #77): our own voice plays in Share Party and Feelings Faces. The device voice in the older games
-   speaks only after a grown-up turns Voice on in Settings (voiceChosen), so no kid hears a robot voice by default. */
+/* Voice on by default (Danny, November 19, board #77): our own voice plays in every game. No device voice anywhere (Danny, December 10). */
 const settings={voice:store.get('voice',true),sound:store.get('sound',true),demos:store.get('demos',true)};
 let demoDone=store.get('demoDone',{});
 
@@ -1231,19 +1230,17 @@ const sfx={
   whoosh(){ const a=ctx(); if(!a||!settings.sound) return; const b=a.createBuffer(1,a.sampleRate*0.4,a.sampleRate), d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*(1-i/d.length); const s=a.createBufferSource(); s.buffer=b; const g=a.createGain(); g.gain.value=0.15; s.connect(g).connect(a.destination); s.start(); }
 };
 
-/* ---------- voice (text to speech) ---------- */
-let voice=null;
-function pickVoice(){ if(!('speechSynthesis' in window)) return; const vs=speechSynthesis.getVoices(); if(!vs.length) return; const en=vs.filter(v=>/^en/i.test(v.lang)); const pref=['Samantha','Karen','Moira','Google UK English Female','Microsoft Aria','Microsoft Jenny','Zira','Female']; voice=en.find(v=>pref.some(p=>v.name.includes(p)))||en[0]||vs[0]; }
-if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
-let sayForce=false;
-function voiceChosen(){ try{ return localStorage.getItem('mojia.voice')!==null; }catch(e){ return false; } }
-function say(text){ if(!settings.voice||(!voiceChosen()&&!sayForce)||!('speechSynthesis' in window)||!text) return; try{ if(speechSynthesis.speaking||speechSynthesis.pending) speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); if(voice) u.voice=voice; u.rate=0.82; u.pitch=1.15; u.volume=1; u.onend=u.onerror=()=>{ wake(); setTimeout(wake,120); setTimeout(wake,400); }; speechSynthesis.speak(u); setTimeout(wake,60); }catch(e){} }
+/* ---------- voice ---------- */
+/* Board #77 older games (Danny, December 10): no device voice anywhere. Every line plays from the Mojialand voice files; if a file fails, the game stays quiet. */
+function say(text){ if(text) VOICE.play('core', text); }
+/* Pattern: a sequence joins name files one after another. */
+function saySeq(parts){ VOICE.seq('core', parts.filter(Boolean)); }
 
 /* ---------- toast ---------- */
 let toastT=null; function toast(text){ const t=$('#toast'); $('#toastText').textContent=text; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),1800); }
 /* ---------- confetti ---------- */
 /* Release 1.5 #24 (Danny, October 15): Home sweet home speaks even with the Voice switch off */
-function sayAlways(text){ const v=settings.voice; settings.voice=true; sayForce=true; try{ say(text); }finally{ settings.voice=v; sayForce=false; } }
+function sayAlways(text){ if(text) VOICE.play('core', text, {force:true}); }
 /* ---------- Mojialand voice files (board #77, November 2026). One made-up voice, made on Danny's Mac (Mojialand-Brand.md section 11).
    Static files in /audio/<game>/, mapped by exact text in /audio/voice.json. Played through the game's audio context, so the iOS sound fix covers it.
    Plays only when Voice and Sounds are both on (time's up is the one exception, as before). A new line cuts the old one; queue:true waits for it. ---------- */
@@ -1262,8 +1259,12 @@ const VOICE=(()=>{
     return loadMap().then(m=>{ const f=m[g]&&m[g][text]; if(!f) return false;
       return get(g,f).then(b=>{ if(t!==token) return false; if(opt.queue&&cur){ next=()=>start(b); return true; } start(b); return true; }); }).catch(()=>false); }
   function stop(){ token++; next=null; if(cur){ try{ cur.onended=null; cur.stop(); }catch(e){} cur=null; } }
+  function seq(g,parts){ if(!parts.length||!on()) return Promise.resolve(false); const t=++token; next=null;
+    return loadMap().then(m=>{ const fs=parts.map(x=>m[g]&&m[g][x]).filter(Boolean); if(!fs.length) return false;
+      return Promise.all(fs.map(f=>get(g,f).catch(()=>null))).then(bs=>{ bs=bs.filter(Boolean); if(t!==token||!bs.length) return false;
+        let i=0; const go1=()=>{ if(t!==token||i>=bs.length) return; const b=bs[i++]; start(b); next=i<bs.length?go1:null; }; go1(); return true; }); }).catch(()=>false); }
   function preload(g,match){ if(!on()) return; loadMap().then(m=>{ const o=m[g]||{}; Object.keys(o).forEach(tx=>{ if(!match||match(tx)) get(g,o[tx]).catch(()=>{}); }); }); }
-  return {play,stop,preload,playing:()=>!!cur};
+  return {play,seq,stop,preload,playing:()=>!!cur};
 })();
 function confetti(host,x,y,n){ const cols=['#FF6FAE','#4CC9F0','#FFC83D','#8AE234','#9B5DE5']; for(let i=0;i<(n||18);i++){ const c=document.createElement('div'); c.className='confetti'; c.style.left=x+'px'; c.style.top=y+'px'; c.style.background=rnd(cols); c.style.setProperty('--dx',(Math.random()*220-110)+'px'); c.style.setProperty('--dy',(Math.random()*180+40)+'px'); host.appendChild(c); setTimeout(()=>c.remove(),1100);} }
 
@@ -1455,7 +1456,7 @@ homeRender(); requestAnimationFrame(homeSize);
 /* ---------- GATE ---------- */
 function bindSwitch(id,key){ const s=$(id); s.setAttribute('aria-checked',String(settings[key])); s.onclick=()=>{ settings[key]=!settings[key]; s.setAttribute('aria-checked',String(settings[key])); store.set(key,settings[key]); sfx.boop(); }; }
 bindSwitch('#swVoice','voice'); bindSwitch('#swSound','sound'); bindSwitch('#swDemos','demos'); syncDemoSwitch(); $('#swDemos').addEventListener('click',syncDemoSwitch);
-$('#sndTest').onclick=()=>{ unlock(); const a=ctx(); sfx.chime(); say('Hello! Can you hear me?'); setTimeout(()=>{ $('#sndInfo').textContent='Audio: '+(a?a.state:'unavailable')+' · Sounds '+(settings.sound?'on':'off')+' · Voice '+(settings.voice?'on':'off')+(('speechSynthesis' in window)?'':' · no speech'); },300); };
+$('#sndTest').onclick=()=>{ unlock(); const a=ctx(); sfx.chime(); sayAlways('Hello! Can you hear me?'); setTimeout(()=>{ $('#sndInfo').textContent='Audio: '+(a?a.state:'unavailable')+' · Sounds '+(settings.sound?'on':'off')+' · Voice '+(settings.voice?'on':'off')+(('speechSynthesis' in window)?'':' · no speech'); },300); };
 $('#resetDemos').onclick=()=>{ demoDone={}; store.set('demoDone',{}); settings.demos=true; store.set('demos',true); syncDemoSwitch(); sfx.chime(); $('#resetDemos').textContent='Done'; setTimeout(()=>$('#resetDemos').textContent='Reset',1200); };
 
 /* ---------- PATTERN ---------- */
@@ -1524,10 +1525,10 @@ games.pattern=(function(){
       if(lit===GPL){ $('#pdots').classList.add('full'); dots.forEach((d,i)=>setTimeout(()=>{ const dr=d.getBoundingClientRect(); confetti($('#s-pattern .stage'),dr.left-st.left+dr.width/2,dr.top-st.top+dr.height/2,10); },250+i*120)); }
       await wait(1100); if(lit===GPL){ sfx.cheer(); const stg=$('#s-pattern .stage').getBoundingClientRect(); for(let k=0;k<6;k++) setTimeout(()=>confetti($('#s-pattern .stage'),Math.random()*stg.width,stg.height*0.3,16),k*140); await wait(400); showPReward(lvBefore,wBefore); await wait(3600); preward.classList.add('hidden'); } round(); }
     else { sfx.hmm(); c.classList.remove('wobble'); c.offsetHeight; c.classList.add('wobble'); idleArm(()=>choices.querySelector('[data-e="'+answer+'"]'),{slow:true,glowAt:8000,handAt:14000}); } }
-  $('#psay').onclick=()=>{ ctx(); sfx.boop(); say(seq.map((e,i)=>i===gap?'what?':nameOf(e)).join(', ')+(gap===seq.length-1?'':'')); };
+  $('#psay').onclick=()=>{ ctx(); sfx.boop(); saySeq(seq.map((e,i)=>i===gap?'what?':nameOf(e))); };
   function pfit(){ const st=$('#s-pattern .stage'), r=st.getBoundingClientRect(); if(!r.width) return; st.style.setProperty('--pk',Math.max(1,Math.min(2,Math.min(r.width/420,r.height/360))).toFixed(3)); }
   addEventListener('resize',()=>{ if(current==='pattern') requestAnimationFrame(pfit); });
-  return { enter(){ pfit(); requestAnimationFrame(pfit); round(); }, leave(){ idleClear(); }, async demo(tap,stopped){ say('Watch me. '+seq.filter((e,i)=>i!==gap).map(nameOf).join(', ')); await wait(600); if(stopped()) return; await tap(choices.querySelector('[data-e="'+answer+'"]')); await wait(1200); } };
+  return { enter(){ pfit(); requestAnimationFrame(pfit); round(); }, leave(){ idleClear(); }, async demo(tap,stopped){ saySeq(['Watch me.',...seq.filter((e,i)=>i!==gap).map(nameOf)]); await wait(600); if(stopped()) return; await tap(choices.querySelector('[data-e="'+answer+'"]')); await wait(1200); } };
 })();
 
 /* ---------- BOUNCE ---------- */
@@ -2102,7 +2103,7 @@ games.draw=(function(){
       const m=document.createElement('span'); m.className='fmini'; m.setAttribute('aria-hidden','true'); const k=document.createElement('span'); k.className='fk'; k.style.background=f.c; k.textContent=f.e; m.appendChild(k);
       if(on){ const p=document.createElement('span'); p.className='fpen'; p.id='dfeditBtn'; p.textContent='✏️'; m.appendChild(p); } b.appendChild(m);
       const t=document.createElement('b'); t.textContent=f.name||''; b.appendChild(t);
-      b.onclick=()=>{ ctx(); if(on){ sfx.boop(); openEdit(); return; } sfx.chime(); FM.cur=f.id; saveMeta(); hideSheets(); showBasket(false); renderFridge(-1); say(flabel(f)); }; g.appendChild(b); });
+      b.onclick=()=>{ ctx(); if(on){ sfx.boop(); openEdit(); return; } sfx.chime(); FM.cur=f.id; saveMeta(); hideSheets(); showBasket(false); renderFridge(-1); say('Your fridge!'); }; g.appendChild(b); });
     if(FM.list.length<MAXF){ const a=document.createElement('button'); a.className='fkid add'; a.id='dfadd'; a.setAttribute('aria-label','Add a fridge'); a.innerHTML='<span class="fmini" aria-hidden="true">+</span><b></b>'; a.onclick=()=>{ ctx(); addFridge(); }; g.appendChild(a); }
     const on=g.querySelector('.fkid.on'); if(on&&(on.offsetLeft<g.scrollLeft||on.offsetLeft+on.offsetWidth>g.scrollLeft+g.clientWidth)) g.scrollLeft=on.offsetLeft-8; }
   function paper(it,k){ const b=document.createElement('button'); b.className='fslot full'; b.style.setProperty('--r',(((k*37)%9)-4)+'deg'); b.setAttribute('aria-label','Your drawing'); b.dataset.id=it.id;
@@ -2177,7 +2178,7 @@ games.draw=(function(){
   $('#dfname').addEventListener('input',()=>{ if(!editing) return; editing.name=$('#dfname').value.replace(/[\u0000-\u001f<>]/g,'').slice(0,18); saveMeta(); renderKids(); });
   $('#dfname').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('#dfname').blur(); } });
   $('#dfname').addEventListener('pointerdown',e=>e.stopPropagation());
-  $('#dfedone').onclick=()=>{ ctx(); sfx.chime(); if(editing){ editing.name=editing.name.trim(); saveMeta(); } hideSheets(); renderFridge(-1); if(editing) say(flabel(editing)); editing=null; };
+  $('#dfedone').onclick=()=>{ ctx(); sfx.chime(); if(editing){ editing.name=editing.name.trim(); saveMeta(); } hideSheets(); renderFridge(-1); if(editing) say('Your fridge!'); editing=null; };
   $('#dferm').onclick=()=>{ ctx(); if(!editing||FM.list.length<2||mine().length) return; sfx.poof(); FM.list=FM.list.filter(f=>f!==editing); FM.cur=FM.list[0].id; editing=null; saveMeta(); hideSheets(); renderFridge(-1); };
 
   /* ---- Grown-ups: Save to Photos (behind the number gate), every fridge, newest first ---- */
@@ -4490,9 +4491,8 @@ const pay=(function(){
 
   /* time's up voice: the only speech that ignores the Voice switch */
   const TIMESUP="All done for now! Can you please find a grown-up?";
-  function sayTimesUpTTS(){ if(!('speechSynthesis' in window)) return; try{ if(speechSynthesis.speaking||speechSynthesis.pending) speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(TIMESUP); if(voice) u.voice=voice; u.rate=0.9; u.pitch=1.2; u.volume=1; u.onend=u.onerror=()=>{ wake(); setTimeout(wake,120); setTimeout(wake,400); }; speechSynthesis.speak(u); setTimeout(wake,60); }catch(e){} }
-  /* Board #77 (Danny, November 17): the voice file first; the device voice only if the file cannot play. */
-  function sayTimesUp(){ VOICE.play('core', TIMESUP, {force:true}).then(ok=>{ if(!ok) sayTimesUpTTS(); }); }
+  /* Board #77 (Danny, December 10): the voice file only. No device voice. */
+  function sayTimesUp(){ VOICE.play('core', TIMESUP, {force:true}); }
   function wiggle(){ const z=$('#pwZeroChip'); z.classList.remove('shake'); void z.offsetWidth; z.classList.add('shake'); }
   function showRest(){ $('#pwRestHint').textContent=endedToday()?'The pass ended. Free play comes back tomorrow, or a grown-up adds time.':'Free play comes back tomorrow. Or a grown-up picks a pass.';
     try{ drawer.close(); }catch(e){} go('rest'); wiggle(); if(!splashOn()) sayTimesUp(); }
