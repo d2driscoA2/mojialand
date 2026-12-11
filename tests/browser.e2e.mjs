@@ -2390,7 +2390,7 @@ for (const [w, h, name] of [[390, 844, 'phone'], [820, 1180, 'ipad'], [1180, 820
       if (sa) Object.defineProperty(navigator, 'standalone', { get: () => true });
       if (sessionStorage.getItem('s76')) return; sessionStorage.setItem('s76', '1');
       localStorage.setItem('mojia.demos', 'false'); localStorage.setItem('mojia.welcomed', 'true');
-      localStorage.setItem('mojia.freeStart', String(Date.now() - (d - 1) * 864e5 - 60e3)); localStorage.setItem('mojia.a2hsVid', 'true');
+      localStorage.setItem('mojia.freeStart', String(Date.now() - (d - 1) * 864e5 - 60e3)); localStorage.setItem('mojia.a2hsVid', 'true'); localStorage.setItem('mojia.playDays', JSON.stringify(Array.from({ length: d }, (_, i) => 'test-' + (i + 1)))); /* Release 1.7 #82: day d = d play days */
       if (fv) localStorage.setItem('mojia.pass', JSON.stringify({ code: 'MOJI-FORE-VERR-2345', kind: 'forever', ends_at: null, token: tok }));
     }, [!!standalone, day, !!forever, token]);
     await page.goto(base + '/play/'); await page.waitForTimeout(600);
@@ -2735,6 +2735,95 @@ for (const [st, title] of [[403, 'This pass is on 5 devices'], [410, 'This link 
   check('1.4 gifts: Have a code? sends the free week end (a gift adds 7 days after it)', rb && typeof rb.fv_end === 'number' && Math.abs(rb.fv_end - (Date.now() - 60e3)) < 120e3);
   check('1.4: no CSP violations or errors', p2.csp.length === 0 && p2.errors.length === 0, p2.csp.concat(p2.errors).join(' | '));
   await c2.close();
+}
+
+// Release 1.7 #82 (Danny, December 11): the free week counts play days: 7 play days within 60 calendar days.
+{
+  const openGU = async (page) => { if (await page.isVisible('#splash')) { await page.click('#splash'); await page.waitForTimeout(400); } await page.click('#lockBtn'); await page.waitForSelector('#s-ngate:not(.hidden)'); const ans = await page.getAttribute('#pwChoices', 'data-a'); await page.click('#pwChoices [data-n="' + ans + '"]'); await page.waitForSelector('#s-gate:not(.hidden)'); };
+  const chip = async (page) => (await page.locator('#s-home [data-chip]').textContent()).trim();
+  const giftB = [];
+  const dev = async ({ start, days, settings }) => {
+    const { ctx, page } = await newPage();
+    await page.route('**/.netlify/functions/settings', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(settings || { free_days: 7, free_window_days: 60, daily_minutes: 3, new_free_paused: 0 }) }));
+    await page.route('**/.netlify/functions/gifts', (r) => { giftB.push(r.request().postDataJSON()); r.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"busy"}' }); });
+    await page.addInitScript(([st, dl]) => { if (sessionStorage.getItem('s82')) return; sessionStorage.setItem('s82', '1'); localStorage.setItem('mojia.demos', 'false'); localStorage.setItem('mojia.welcomed', 'true');
+      if (st != null) localStorage.setItem('mojia.freeStart', String(Date.now() - st * 864e5 - 60e3)); if (dl) localStorage.setItem('mojia.playDays', JSON.stringify(dl)); }, [start, days || null]);
+    await page.goto(base + '/play/'); await page.click('#splash'); await page.waitForTimeout(500);
+    return { ctx, page };
+  };
+  const pd = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('mojia.playDays') || 'null'));
+  const playGame = async (page) => { await page.evaluate(() => document.querySelector('#s-home [data-go="bounce"]').click()); await page.waitForTimeout(300); await page.evaluate(() => document.querySelector('#s-bounce [data-go="home"]').click()); await page.waitForTimeout(300); };
+  // a new device: home alone counts no day; the first game counts today
+  let { ctx, page } = await dev({});
+  await page.waitForFunction(() => Number(localStorage.getItem('mojia.freeStart')) > 0, null, { timeout: 5000 }).catch(() => null);
+  check('1.7 #82 new device: 7 free days on the chip, no play day before a game opens', (await chip(page)) === '⏳ 7d free' && JSON.stringify(await pd(page)) === '[]', JSON.stringify(await pd(page)));
+  await playGame(page);
+  let L = await pd(page);
+  check('1.7 #82 the first game opens today as play day 1; the chip still counts today', Array.isArray(L) && L.length === 1 && (await chip(page)) === '⏳ 7d free', JSON.stringify(L));
+  await playGame(page);
+  check('1.7 #82 a second game the same day adds nothing', (await pd(page)).length === 1);
+  await openGU(page);
+  let st = await page.textContent('#pwStatus');
+  check('1.7 #82 Grown-ups: Free week, 6 play days left, every game, no limits, the window date, then 3 minutes a day', /Free week6 play days left\. Every game, no limits\./.test(st) && /Free play days wait until (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d+\. Then 3 minutes a day\./.test(st), st.slice(0, 160));
+  await page.screenshot({ path: path.join(SHOTS, 'gu-1.7-play-days.png') });
+  await ctx.close();
+  // open on day 1, skip 10 days, open again: 6 play days left
+  ({ ctx, page } = await dev({ start: 10, days: ['2026-1-1'] }));
+  await openGU(page);
+  check('1.7 #82 day 1 then 10 days away: still free, 6 play days left', /6 play days left/.test(await page.textContent('#pwStatus')));
+  await page.click('#s-gate [data-go="home"]'); await page.waitForTimeout(300);
+  check('1.7 #82 day 1 then 10 days away: the chip shows 6 days before today\'s game', (await chip(page)) === '⏳ 6d free');
+  await playGame(page);
+  check('1.7 #82 a game on the return day counts it: 2 play days, the chip shows 6 with today', (await pd(page)).length === 2 && (await chip(page)) === '⏳ 6d free');
+  await ctx.close();
+  // 7 opens on 7 days end the week; the 7th play day stays free all day
+  ({ ctx, page } = await dev({ start: 9, days: ['a', 'b', 'c', 'd', 'e', 'f', 'g'] }));
+  check('1.7 #82 7 play days used: the free week is over, the daily minutes show', /^\d+:\d\d$/.test(await chip(page)));
+  await playGame(page);
+  check('1.7 #82 a full list never grows', (await pd(page)).length === 7);
+  await ctx.close();
+  ({ ctx, page } = await dev({ start: 9, days: ['a', 'b', 'c', 'd', 'e', 'f'] }));
+  await playGame(page);
+  check('1.7 #82 the 7th play day counts in full: still free after the game opens it', (await pd(page)).length === 7 && (await chip(page)) === '⏳ 1d free');
+  await openGU(page);
+  check('1.7 #82 Grown-ups on the last play day says so', /Today is the last free play day\./.test(await page.textContent('#pwStatus')));
+  await ctx.close();
+  // 61 calendar days with 3 play days: the window is over
+  ({ ctx, page } = await dev({ start: 61, days: ['a', 'b', 'c'] }));
+  check('1.7 #82 61 calendar days with 3 play days: the free week is over', /^\d+:\d\d$/.test(await chip(page)));
+  await playGame(page);
+  check('1.7 #82 after the window no play day is added', (await pd(page)).length === 3);
+  await ctx.close();
+  // the admin window setting applies
+  ({ ctx, page } = await dev({ start: 25, days: ['a', 'b'], settings: { free_days: 7, free_window_days: 20, daily_minutes: 3, new_free_paused: 0 } }));
+  await page.reload(); await page.click('#splash'); await page.waitForTimeout(500);
+  check('1.7 #82 free_window_days from the admin: 20 days, 25 days in, the free week is over', /^\d+:\d\d$/.test(await chip(page)));
+  await ctx.close();
+  // devices from before 1.7: mid free week starts with today only; past the old free week stays past it
+  ({ ctx, page } = await dev({ start: 3 }));
+  L = await pd(page);
+  check('1.7 #82 a mid-trial device keeps its days: the list starts with today only', Array.isArray(L) && L.length === 1 && !/^before/.test(L[0]) && (await chip(page)) === '⏳ 7d free', JSON.stringify(L));
+  await openGU(page);
+  check('1.7 #82 the mid-trial device shows 6 play days left (it had 4 calendar days left before)', /6 play days left/.test(await page.textContent('#pwStatus')));
+  await ctx.close();
+  ({ ctx, page } = await dev({ start: 8 }));
+  L = await pd(page);
+  check('1.7 #82 a device past its old free week stays past it (list seeded full)', Array.isArray(L) && L.length === 7 && L.every((x) => /^before-1\.7-/.test(x)) && /^\d+:\d\d$/.test(await chip(page)), JSON.stringify(L));
+  await ctx.close();
+  // the offer: 5 play days, or 30 calendar days, whichever comes first
+  const offer = async (start, days) => { const r = await dev({ start, days }); await openGU(r.page); const n = await r.page.locator('#pwGuList .pw-offer').count(); await r.ctx.close(); return n === 1; };
+  check('1.7 #82 offer: 4 play days on calendar day 10, no offer', !(await offer(9, ['a', 'b', 'c', 'd'])));
+  check('1.7 #82 offer: 5 play days on calendar day 6, the offer shows', await offer(5, ['a', 'b', 'c', 'd', 'e']));
+  check('1.7 #82 offer: 2 play days on calendar day 31, the offer shows', await offer(30, ['a', 'b']));
+  // fv_end: an estimate of the day the list fills, one play day per calendar day from today, never past the window
+  ({ ctx, page } = await dev({ start: 3, days: ['a', 'b'] }));
+  await openGU(page);
+  const fv = await page.evaluate(() => { const t = new Date(); t.setHours(0, 0, 0, 0); return t.getTime(); });
+  giftB.length = 0;
+  await page.evaluate(() => { const b = document.querySelector('#pwGuList [data-a="gifts"]'); if (b) b.click(); }); await page.waitForTimeout(600);
+  check('1.7 #82 gifts get fv_end = start of today + 5 play days left', giftB.length === 1 && Math.abs(giftB[0].fv_end - (fv + 5 * 864e5)) < 2 * 3600e3, JSON.stringify(giftB[0] && giftB[0].fv_end) + ' vs ' + (fv + 5 * 864e5));
+  check('1.7 #82: no CSP violations or errors', page.csp.length === 0 && page.errors.length === 0, page.csp.concat(page.errors).join(' | '));
+  await ctx.close();
 }
 
 // Release 1.4 #32 (Danny's staging test, Oct 12): an ended 48-hour pass gets the 3 gifts, not the old friend row

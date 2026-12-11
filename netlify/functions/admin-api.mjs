@@ -19,7 +19,7 @@ const DAY = 24 * HOUR;
 const enc = encodeURIComponent;
 const UUID = /^[0-9a-f-]{36}$/i;
 const PASS_FIELDS = 'id,code_last4,prefix,kind,source,email,stripe_session_id,amount_cents,created_at,starts_at,ends_at,device_limit,status,uses_left,use_by,note,emailed_at,batch';
-const SETTING_KEYS = ['free_days', 'play_counts_off', 'emails_paused', 'new_free_paused', 'lite_home', 'first_visit_minutes', 'daily_minutes', 'daily_reset', 'devices_per_code', 'warning_minutes', 'credit_days', 'delete_ended_after_days'];
+const SETTING_KEYS = ['free_days', 'free_window_days', 'play_counts_off', 'emails_paused', 'new_free_paused', 'lite_home', 'first_visit_minutes', 'daily_minutes', 'daily_reset', 'devices_per_code', 'warning_minutes', 'credit_days', 'delete_ended_after_days'];
 
 async function passWithDevices(id) {
   const { data } = await rest('GET', 'passes?id=eq.' + enc(id) + '&select=' + PASS_FIELDS + '&limit=1');
@@ -540,6 +540,8 @@ const actions = {
     }
     if (['play_counts_off', 'emails_paused', 'new_free_paused', 'lite_home'].includes(key) && v !== 0 && v !== 1) throw new Error('switches are 0 (off) or 1 (on)');
     if (key === 'free_days' && v > 60) throw new Error('free days: 60 at most');
+    // Release 1.7 #82: the free play days must fit in the window.
+    if (key === 'free_window_days' && (v < 7 || v > 365)) throw new Error('free window days: 7 to 365');
     await rest('POST', 'settings?on_conflict=key', { body: { key, value: v, updated_at: new Date().toISOString() }, prefer: 'resolution=merge-duplicates,return=minimal' });
     resetSwitchCache();
     return { ok: true };

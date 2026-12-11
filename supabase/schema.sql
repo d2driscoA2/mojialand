@@ -590,6 +590,12 @@ create index if not exists passes_giver_idx on public.passes (giver_id);
 insert into public.settings (key, value, help) values
   ('free_days', '7', 'Free days of unlimited play from the first open on a device. Then the daily minutes.')
 on conflict (key) do nothing;
+-- Release 1.7 #82: free_days counts play days, within free_window_days of the first open. Steps: release-1.7-play-days.sql.
+insert into public.settings (key, value, help) values
+  ($$free_window_days$$, $$60$$, $$Calendar days from the first open on a device to use the free play days. Release 1.7.$$)
+on conflict (key) do nothing;
+update public.settings set help = $$Free play days per device: a day counts the first time a game opens that day. Then the daily minutes.$$
+ where key = $$free_days$$;
 update public.settings set help = 'Days after a 30-day or 48-hour pass ends that its price still counts toward Forever.' where key = 'credit_days';
 update public.settings set help = 'Days after a timed pass ends before its record and email are deleted.' where key = 'delete_ended_after_days';
 update public.settings set help = 'Yellow timer chip this many minutes before a timed pass ends.' where key = 'warning_minutes';
