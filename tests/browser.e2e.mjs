@@ -1248,7 +1248,7 @@ check('#18 website pass card says up to 5 devices', /Up to 5 devices share the s
     await page.goto(base + '/play/'); await page.waitForTimeout(600);
     check('1.5 #24 Home sweet home waits for the welcome splash', (await page.locator('.hs-party').count()) === 0);
     await page.click('#splash'); await page.waitForTimeout(700);
-    check('1.5 #24 the first Home Screen open shows Home sweet home with confetti and says it, even with Voice off', await page.isVisible('.hs-party .badge') && /Home sweet home!/.test(await page.textContent('.hs-party')) && page.reqs.includes(base + '/audio/core/home-sweet-home.m4a') && !(await page.evaluate(() => window.__said.includes('Home sweet home!'))) && (await page.evaluate(() => localStorage.getItem('mojia.voice'))) !== 'true');
+    check('1.5 #24 the first Home Screen open shows Home sweet home with confetti and stays quiet (Danny, December 11: home has no voice)', await page.isVisible('.hs-party .badge') && /Home sweet home!/.test(await page.textContent('.hs-party')) && !page.reqs.some((u) => /\/audio\/core\//.test(u)) && !(await page.evaluate(() => window.__said.includes('Home sweet home!'))) && (await page.evaluate(() => localStorage.getItem('mojia.voice'))) !== 'true');
     await page.click('.hs-party'); await page.waitForTimeout(200);
     check('1.5 #24 a tap closes the badge', (await page.locator('.hs-party').count()) === 0);
     await page.goto(base + '/play/'); await page.waitForTimeout(600); await page.click('#splash'); await page.waitForTimeout(700);
@@ -1905,7 +1905,7 @@ for (const [w, h, name] of [[375, 667, 'se'], [820, 1180, 'ipad']]) {
   const vmap = JSON.parse(fs.readFileSync(path.join(site, 'audio', 'voice.json'), 'utf8'));
   const missing = []; let n = 0;
   for (const g of Object.keys(vmap)) for (const t of Object.keys(vmap[g])) { n++; if (!fs.existsSync(path.join(site, 'audio', g, vmap[g][t] + '.m4a'))) missing.push(g + ': ' + t); }
-  check('#77 voice: voice.json maps 1196 lines and every file exists', n === 1196 && missing.length === 0, n + ' ' + missing.join(' | '));
+  check('#77 voice: voice.json maps 810 lines and every file exists', n === 810 && missing.length === 0, n + ' ' + missing.join(' | '));
   const pt = fs.readFileSync(path.join(site, 'play', 'index.html'), 'utf8');
   check('#77 time\'s up: the new kind wording, with its voice file', /<small>All done for now!<\/small>Can you please find a grown-up\?/.test(pt) && !/Go get a grown-up/.test(pt) && !!(vmap.core && vmap.core['All done for now! Can you please find a grown-up?']));
 }
@@ -1921,7 +1921,7 @@ for (const [w, h, name] of [[375, 667, 'se'], [820, 1180, 'ipad']]) {
   check('#77 default: a new device plays our voice in Share Party', page.reqs.includes(base + '/audio/share/share-the-pizza-with-two-friends-cut-on-the-dott.m4a'));
   await page.click('#s-share [data-go="home"]'); await page.waitForTimeout(200); await page.click('#s-share [data-go="home"]').catch(() => {}); await page.waitForTimeout(300);
   await page.click('#tray .tile >> nth=1'); await page.waitForTimeout(200);
-  check('#77 older games: a tray tile plays its name file in our voice', page.reqs.some((u) => /\/audio\/core\/[a-z0-9-]+\.m4a$/.test(u) && !/all-done-for-now/.test(u)), page.reqs.filter((u) => /audio/.test(u)).join(' '));
+  check('#77 home: a tray tile stays quiet (Danny, December 11: voice only in the learning games)', !page.reqs.some((u) => /\/audio\/core\/[a-z0-9-]+\.m4a$/.test(u) && !/all-done-for-now/.test(u)), page.reqs.filter((u) => /audio/.test(u)).join(' '));
   await page.evaluate(() => { localStorage.setItem('mojia.voice', 'true'); }); await page.click('#tray .tile >> nth=2'); await page.waitForTimeout(200);
   check('#77 older games: no device voice anywhere, even after a grown-up turns Voice on (the silent unlock blank aside)', (await page.evaluate(() => window.__spoke.filter((x) => x && x.trim()))).length === 0, JSON.stringify(await page.evaluate(() => window.__spoke)));
   await page.click('[data-go="pattern"]').catch(() => {}); await page.waitForSelector('#s-pattern:not(.hidden)'); await page.waitForTimeout(300);

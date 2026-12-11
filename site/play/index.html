@@ -1232,7 +1232,10 @@ const sfx={
 
 /* ---------- voice ---------- */
 /* Board #77 older games (Danny, December 10): no device voice anywhere. Every line plays from the Mojialand voice files; if a file fails, the game stays quiet. */
-function say(text){ if(text) VOICE.play('core', text); }
+/* Danny, December 11: voice only in the learning games (Pattern, Match; Share Party, Feelings Faces and Word Ninja use their own files).
+   Home, Bounce, Parade and Draw stay quiet. The time's up line and the Grown-ups sound check still play. */
+const TALKS={pattern:1,match:1};
+function say(text){ if(text&&TALKS[glassFor||current]) VOICE.play('core', text); }
 /* Pattern: a sequence joins name files one after another. */
 function saySeq(parts){ VOICE.seq('core', parts.filter(Boolean)); }
 
@@ -1448,7 +1451,7 @@ function homeParty(){ let app=false; try{ app=matchMedia('(display-mode: standal
   const d=document.createElement('div'); d.className='hs-party'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Home sweet home');
   d.innerHTML='<div class="badge"><div class="house" aria-hidden="true">🏠</div><div class="friends" aria-hidden="true">🦄🦈🐶😀🍕</div><div class="t">Home sweet home!</div></div>';
   document.body.appendChild(d); const r=d.getBoundingClientRect(); confetti(d,r.width/2,r.height/2-40,40); setTimeout(()=>confetti(d,r.width/2,r.height/2-40,30),350);
-  try{ sfx.chime(); }catch(e){} sayAlways('Home sweet home!');
+  try{ sfx.chime(); }catch(e){}
   const bye=()=>{ if(d.parentNode) d.remove(); }; d.addEventListener('click',bye); setTimeout(bye,4000); }
 function homeRefresh(){ homeRender(); homeSize(); $('#s-home').scrollTop=0; }
 let homeLastCols=homeCols(); window.addEventListener('resize',()=>{ const c=homeCols(); if(c!==homeLastCols){ homeLastCols=c; homeRender(); } homeSize(); }); addEventListener('orientationchange',()=>setTimeout(homeSize,300));
