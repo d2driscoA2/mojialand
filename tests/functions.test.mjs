@@ -967,6 +967,62 @@ test('admin campaigns: make, validate, list with small places folded', async () 
   assert.deepEqual(c.daily, [{ d: today, n: 9 }]);
 });
 
+test('Release 1.7 #78 counter signs: rename, place, remove, list fields, data rule, refusals', async () => {
+  const cookie = await adminSignIn();
+  const call = async (b) => { const r = await adminApi(ev(b, { cookie })); return [r.statusCode, JSON.parse(r.body)]; };
+  // unsigned call
+  const anon = await adminApi(ev({ action: 'campaigns.update', label: 'spot15', name: 'x' }));
+  assert.equal(anon.statusCode, 401, 'no cookie, no change');
+  db.campaigns.push({ label: 'spot15', name: 'Counter sign 15', note: 'Counter sign 15. Not placed yet.', active: true, kind: 'sign', sign_status: 'not_placed', created_at: new Date().toISOString() });
+  db.campaigns.push({ label: 'fair-dec', name: 'Winter fair', note: null, active: true, kind: 'campaign', sign_status: null, created_at: new Date().toISOString() });
+  const row = (l) => db.campaigns.find((c) => c.label === l);
+  let [s, d] = await call({ action: 'campaigns.update', label: 'fair-dec', name: 'Winter fair, Royal Oak', note: 'Booth by the door' });
+  assert.equal(s, 200); assert.equal(row('fair-dec').name, 'Winter fair, Royal Oak'); assert.equal(row('fair-dec').note, 'Booth by the door');
+  [s, d] = await call({ action: 'campaigns.update', label: 'fair-dec', name: '' });
+  assert.equal(s, 400, 'a name stays');
+  [s, d] = await call({ action: 'campaigns.update', label: 'fair-dec', place: 'Library' });
+  assert.equal(s, 400); assert.match(d.error, /only a counter sign/i);
+  [s, d] = await call({ action: 'campaigns.update', label: 'Bad Label', name: 'x' });
+  assert.equal(s, 400); assert.match(d.error, /bad label/i);
+  [s, d] = await call({ action: 'campaigns.update', label: 'nope-label', name: 'x' });
+  assert.equal(s, 400, 'unknown label refused');
+  [s, d] = await call({ action: 'campaigns.update', label: 'spot15', sign_status: 'lost' });
+  assert.equal(s, 400); assert.match(d.error, /not placed, placed or removed/i);
+  [s, d] = await call({ action: 'campaigns.update', label: 'spot15', sign_status: 'placed' });
+  assert.equal(s, 400, 'placed needs the place and city'); assert.match(d.error, /place name and the city/i);
+  // data rule: business place names only
+  for (const bad of [{ place: 'Front desk, call 248-645-1740' }, { place: 'jane@example.com' }, { note: 'Ask for Jane at 2486451740' }]) {
+    [s, d] = await call({ action: 'campaigns.update', label: 'spot15', ...bad });
+    assert.equal(s, 400, JSON.stringify(bad)); assert.match(d.error, /no email addresses or phone numbers/i);
+  }
+  [s, d] = await call({ action: 'campaigns.update', label: 'spot15', state: 'Michigan' });
+  assert.equal(s, 400); assert.match(d.error, /2-letter state/i);
+  [s, d] = await call({ action: 'campaigns.update', label: 'spot15', placed_at: '2999-01-01' });
+  assert.equal(s, 400, 'no future dates');
+  // three taps, two fields: Placed with place and city, the date fills in with today
+  const today = lastDays(1, Date.now())[0];
+  [s, d] = await call({ action: 'campaigns.update', label: 'spot15', sign_status: 'placed', place: 'Bloom Pediatrics', city: 'Birmingham', state: 'mi' });
+  assert.equal(s, 200, JSON.stringify(d));
+  assert.deepEqual([row('spot15').place, row('spot15').city, row('spot15').state, row('spot15').sign_status, row('spot15').placed_at], ['Bloom Pediatrics', 'Birmingham', 'MI', 'placed', today]);
+  // Removed keeps the place and the date (history), and the counts stay in campaign_hourly
+  [s, d] = await call({ action: 'campaigns.update', label: 'spot15', sign_status: 'removed' });
+  assert.equal(s, 200); assert.equal(row('spot15').sign_status, 'removed'); assert.equal(row('spot15').place, 'Bloom Pediatrics'); assert.equal(row('spot15').placed_at, today);
+  // the list carries the sign fields (campaign_stats returns whole campaign rows)
+  db.rpcData.campaign_stats = { campaigns: [row('spot15'), row('fair-dec')], days: [{ l: 'spot15', d: today, e: 'open', n: 4, ds: 0 }], places: [] };
+  [s, d] = await call({ action: 'campaigns.list' });
+  const sg = d.campaigns.find((c) => c.label === 'spot15'), cp = d.campaigns.find((c) => c.label === 'fair-dec');
+  assert.deepEqual([sg.kind, sg.place, sg.city, sg.state, sg.sign_status, sg.placed_at, sg.open], ['sign', 'Bloom Pediatrics', 'Birmingham', 'MI', 'removed', today, 4]);
+  assert.deepEqual([cp.kind, cp.sign_status, cp.place], ['campaign', null, '']);
+  // turn a campaign into a sign and back; back clears the sign fields
+  [s, d] = await call({ action: 'campaigns.update', label: 'fair-dec', kind: 'sign' });
+  assert.equal(row('fair-dec').kind, 'sign'); assert.equal(row('fair-dec').sign_status, 'not_placed');
+  [s, d] = await call({ action: 'campaigns.update', label: 'fair-dec', kind: 'campaign' });
+  assert.equal(row('fair-dec').kind, 'campaign'); assert.equal(row('fair-dec').sign_status, null);
+  [s, d] = await call({ action: 'campaigns.update', label: 'fair-dec' });
+  assert.equal(s, 400); assert.match(d.error, /nothing to change/i);
+  db.campaigns = db.campaigns.filter((c) => c.label !== 'spot15' && c.label !== 'fair-dec');
+});
+
 test('analytics: small cities fold into a county first, then the state', async () => {
   const { foldPlaces, countyOf } = await import('../netlify/functions/_lib/analytics-admin.mjs');
   assert.equal(countyOf('MI', 'Troy'), '26125');

@@ -778,8 +778,25 @@ check('#18 website pass card says up to 5 devices', /Up to 5 devices share the s
   const AN = await analyticsSamples();
   const tellBodies = []; const bodiesBy = {};
   let freePaused = false;
+  // Release 1.7 #78: a stateful sign list for the Signs tests (signMode on), 20 signs plus one campaign.
+  let signMode = false;
+  const today78 = lastDays(1, Date.now())[0];
+  const SG = Array.from({ length: 20 }, (_, i) => { const nn = String(i + 1).padStart(2, '0'); return { label: 'spot' + nn, name: 'Counter sign ' + nn, note: 'Counter sign ' + nn + '. Not placed yet.', active: true, created_at: new Date(Date.now() - 10 * 864e5).toISOString(), start: lastDays(10, Date.now())[0], open: 0, play: 0, gift: 0, pass48: 0, forever: 0, avgDays: null, daily: [{ d: today78, n: 0 }], cities: [], counties: [], rolls: {}, deletable: false, kind: 'sign', place: '', city: '', state: '', sign_status: 'not_placed', placed_at: null }; });
+  Object.assign(SG[11], { open: 4, play: 3, pass48: 1, place: 'Rebel Salon', city: 'Royal Oak', state: 'MI', sign_status: 'placed', placed_at: lastDays(3, Date.now())[0] });
+  Object.assign(SG[2], { open: 9, play: 6 });
+  SG.unshift({ ...SG[0], label: 'fair-dec', name: 'Winter fair', note: '', kind: 'campaign', sign_status: null, open: 2 });
   await page.route('**/.netlify/functions/admin-api', (r) => {
     const b = r.request().postDataJSON(); calls.push(b.action); if (/^passes\.(add30|forever)$/.test(b.action)) tellBodies.push(b); bodiesBy[b.action] = b;
+    if (signedIn && signMode && /^campaigns\.(list|update)$/.test(b.action)) {
+      if (b.action === 'campaigns.update') {
+        if (/@/.test(b.place || '')) return r.fulfill({ status: 400, contentType: 'application/json', body: '{"error":"No email addresses or phone numbers in the place. Business place names only."}' });
+        const c = SG.find((x) => x.label === b.label);
+        if (b.sign_status === 'placed' && c.sign_status !== 'placed') c.placed_at = today78;
+        for (const k of ['name', 'note', 'place', 'city', 'sign_status', 'kind']) if (k in b) c[k] = b[k];
+        if ('state' in b) c.state = String(b.state).toUpperCase();
+      }
+      return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ campaigns: SG, rule: 5 }) });
+    }
     if (signedIn && /^(analytics|campaigns)\./.test(b.action)) {
       if (b.action === 'campaigns.create' && !/^[a-z0-9][a-z0-9-]{1,23}$/.test(b.label || '')) return r.fulfill({ status: 400, contentType: 'application/json', body: '{"error":"Use 2 to 24 lowercase letters, numbers or dashes for the label."}' });
       const made = b.action === 'campaigns.create' ? { campaigns: [{ ...AN.campaigns.campaigns[0], label: b.label, name: b.name, open: 0, play: 0, gift: 0, pass48: 0, forever: 0, cities: [], rolls: {}, daily: [{ d: AN.campaigns.campaigns[0].daily.at(-1).d, n: 0 }], avgDays: null, deletable: true }, ...AN.campaigns.campaigns] } : null;
@@ -1077,6 +1094,59 @@ check('#18 website pass card says up to 5 devices', /Up to 5 devices share the s
   check('1.6 #74 admin: Delete asks first naming the label, sends it, and the card leaves', /^Delete the campaign pumpkin-fest-oct\?/.test(delAsk) && bodiesBy['campaigns.delete'] && bodiesBy['campaigns.delete'].label === 'pumpkin-fest-oct', delAsk);
   await page.click('#anCamps .anCamp:nth-child(1)'); await page.waitForSelector('#anPrintC');
   await page.screenshot({ path: path.join(SHOTS, 'admin-analytics-campaigns.png'), fullPage: true });
+  // Release 1.7 #78: counter signs. Phone first: the Signs list at 390 wide, three taps and two fields to mark a sign placed.
+  check('1.7 #78 no campaigns are signs: the Signs list stays hidden', await page.isHidden('#anSignsCard'));
+  await page.setViewportSize({ width: 390, height: 844 });
+  signMode = true;
+  await page.click('#anViews [data-v="live"]'); await page.waitForTimeout(200);
+  await page.click('#anViews [data-v="campaigns"]'); // tap 1 (the Campaigns view)
+  await page.waitForSelector('#anSigns .anSign');
+  const rows78 = () => page.$$eval('#anSigns .anSign', (els) => els.map((e) => e.dataset.l));
+  let r78 = await rows78();
+  check('1.7 #78 Signs list: 20 signs, campaigns left out, most opens first then by number', r78.length === 20 && r78[0] === 'spot03' && r78[1] === 'spot12' && r78[2] === 'spot01' && !r78.includes('fair-dec'), r78.slice(0, 4).join());
+  check('1.7 #78 Signs list: summary counts and a row shows number, place, city, status, date, opens, plays, passes', /1 placed · 19 not placed/.test(await page.textContent('#anSignsSum')) && /Rebel Salon/.test(await page.textContent('[data-l="spot12"]')) && /Royal Oak, MI/.test(await page.textContent('[data-l="spot12"]')) && /Placed \w{3} \d+/.test(await page.textContent('[data-l="spot12"] .sStat')) && /4 QR opens · 3 plays · 1 passes/.test(await page.textContent('[data-l="spot12"] .sCounts')) && (await page.textContent('[data-l="spot12"] .sNum')) === '12');
+  const lay78 = await page.evaluate(() => { const r = [...document.querySelectorAll('#anSigns .anSign')].slice(0, 2).map((e) => e.getBoundingClientRect()); const btn = document.querySelector('[data-l="spot15"] button[data-a="place"]').getBoundingClientRect(); return { oneCol: Math.abs(r[0].left - r[1].left) < 1 && r[1].top > r[0].bottom, wide: document.documentElement.scrollWidth <= innerWidth + 1, btnH: btn.height }; });
+  check('1.7 #78 phone layout at 390: one column, no sideways scroll, big buttons', lay78.oneCol && lay78.wide && lay78.btnH >= 44, JSON.stringify(lay78));
+  check('1.7 #78 sign cards carry the game link /play/?c=', /\/play\/\?c=spot15/.test(await page.textContent('#anCamps')));
+  await page.click('[data-l="spot15"] button[data-a="place"]'); // tap 2
+  await page.waitForSelector('[data-l="spot15"] .sForm');
+  check('1.7 #78 Mark placed opens place and city, state filled with MI, cursor in the place name', await page.evaluate(() => document.activeElement && document.activeElement.name === 'place') && (await page.inputValue('[data-l="spot15"] input[name="state"]')) === 'MI');
+  await page.fill('[data-l="spot15"] input[name="place"]', 'front@desk.com'); await page.fill('[data-l="spot15"] input[name="city"]', 'Birmingham');
+  await page.click('[data-l="spot15"] button[type="submit"]');
+  await page.waitForFunction(() => /phone numbers/.test(document.querySelector('[data-l="spot15"] .sErr').textContent));
+  check('1.7 #78 the server refusal shows in the sign form and nothing changes', /Business place names only/.test(await page.textContent('[data-l="spot15"] .sErr')) && /1 placed/.test(await page.textContent('#anSignsSum')));
+  await page.fill('[data-l="spot15"] input[name="place"]', 'Bloom Pediatrics');
+  await page.click('[data-l="spot15"] button[type="submit"]'); // tap 3
+  await page.waitForFunction(() => /2 placed/.test(document.querySelector('#anSignsSum').textContent));
+  const ub = bodiesBy['campaigns.update'];
+  check('1.7 #78 Save sends place, city, state and placed; the row shows the place and today', ub.label === 'spot15' && ub.place === 'Bloom Pediatrics' && ub.city === 'Birmingham' && ub.state === 'MI' && ub.sign_status === 'placed' && /Bloom Pediatrics/.test(await page.textContent('[data-l="spot15"]')) && /Placed/.test(await page.textContent('[data-l="spot15"] .sStat')), JSON.stringify(ub));
+  await page.screenshot({ path: path.join(SHOTS, 'admin-signs-phone.png'), fullPage: false });
+  await page.click('#anSignF [data-f="placed"]');
+  await page.click('#anSignS [data-s="num"]');
+  check('1.7 #78 filter Placed and sort by number', (await rows78()).join() === 'spot12,spot15');
+  let ask78 = '';
+  const rec78 = (dl) => { ask78 = dl.message(); };
+  page.on('dialog', rec78);
+  await page.click('[data-l="spot15"] button[data-a="remove"]');
+  await page.waitForFunction(() => !document.querySelector('[data-l="spot15"]'));
+  page.off('dialog', rec78);
+  check('1.7 #78 Removed asks first, keeps place and counts, and leaves the Placed filter', /^Mark sign 15 removed from Bloom Pediatrics\?/.test(ask78) && bodiesBy['campaigns.update'].sign_status === 'removed' && Object.keys(bodiesBy['campaigns.update']).filter((k) => k !== 'action').join() === 'label,sign_status', ask78);
+  await page.click('#anSignF [data-f="removed"]');
+  check('1.7 #78 Removed filter shows the sign with its place and Placed again', /Bloom Pediatrics/.test(await page.textContent('[data-l="spot15"]')) && await page.isVisible('[data-l="spot15"] button[data-a="place"]') && /Placed again/.test(await page.textContent('[data-l="spot15"] button[data-a="place"]')));
+  await page.click('#anSignF [data-f="all"]');
+  await page.click('[data-l="spot12"] button[data-a="results"]');
+  await page.waitForFunction(() => /Sign 12 · Placed · Rebel Salon, Royal Oak MI/.test(document.querySelector('#anBoardC').textContent));
+  check('1.7 #78 Results opens the sign board with its place line and the /play/ link', /mojialand|\/play\/\?c=spot12/.test(await page.textContent('#anBoardC')) && /\/play\/\?c=spot12/.test(await page.textContent('#anBoardC .anLinkbox')));
+  await page.click('#anEditC');
+  check('1.7 #78 Edit opens name, note and the counter sign switch', await page.isVisible('#anEditF') && (await page.inputValue('#anEName')) === 'Counter sign 12' && await page.isChecked('#anESign'));
+  await page.fill('#anEName', 'Sign 12 salon'); await page.fill('#anENote', 'Take-home cards fit better');
+  await page.click('#anEditF button[type="submit"]');
+  await page.waitForFunction(() => /Sign 12 salon/.test(document.querySelector('#anBoardC h2').textContent));
+  check('1.7 #78 Edit saves the name and note only', bodiesBy['campaigns.update'].name === 'Sign 12 salon' && bodiesBy['campaigns.update'].note === 'Take-home cards fit better' && !('kind' in bodiesBy['campaigns.update']));
+  check('1.7 #78 phone: no sideways scroll on the sign board', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  await page.screenshot({ path: path.join(SHOTS, 'admin-signs-board-phone.png'), fullPage: true });
+  signMode = false;
+  await page.setViewportSize({ width: 1024, height: 900 });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.click('#anViews [data-v="live"]');
   await page.waitForTimeout(400);
