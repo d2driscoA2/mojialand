@@ -1260,8 +1260,10 @@ const VOICE=(()=>{
       return get(g,f).then(b=>{ if(t!==token) return false; if(opt.queue&&cur){ next=()=>start(b); return true; } start(b); return true; }); }).catch(()=>false); }
   function stop(){ token++; next=null; if(cur){ try{ cur.onended=null; cur.stop(); }catch(e){} cur=null; } }
   function seq(g,parts){ if(!parts.length||!on()) return Promise.resolve(false); const t=++token; next=null;
-    return loadMap().then(m=>{ const fs=parts.map(x=>m[g]&&m[g][x]).filter(Boolean); if(!fs.length) return false;
-      return Promise.all(fs.map(f=>get(g,f).catch(()=>null))).then(bs=>{ bs=bs.filter(Boolean); if(t!==token||!bs.length) return false;
+    /* A number in parts is a pause in milliseconds (Pattern Say it, Danny, December 11). */
+    const hush=ms=>{ const a=ctx(); return a?a.createBuffer(1,Math.max(1,Math.round(a.sampleRate*ms/1000)),a.sampleRate):null; };
+    return loadMap().then(m=>{ const fs=parts.map(x=>typeof x==='number'?x:(m[g]&&m[g][x])).filter(Boolean); if(!fs.some(f=>typeof f!=='number')) return false;
+      return Promise.all(fs.map(f=>typeof f==='number'?hush(f):get(g,f).catch(()=>null))).then(bs=>{ bs=bs.filter(Boolean); if(t!==token||!bs.length) return false;
         let i=0; const go1=()=>{ if(t!==token||i>=bs.length) return; const b=bs[i++]; start(b); next=i<bs.length?go1:null; }; go1(); return true; }); }).catch(()=>false); }
   function preload(g,match){ if(!on()) return; loadMap().then(m=>{ const o=m[g]||{}; Object.keys(o).forEach(tx=>{ if(!match||match(tx)) get(g,o[tx]).catch(()=>{}); }); }); }
   return {play,seq,stop,preload,playing:()=>!!cur};
@@ -1525,7 +1527,8 @@ games.pattern=(function(){
       if(lit===GPL){ $('#pdots').classList.add('full'); dots.forEach((d,i)=>setTimeout(()=>{ const dr=d.getBoundingClientRect(); confetti($('#s-pattern .stage'),dr.left-st.left+dr.width/2,dr.top-st.top+dr.height/2,10); },250+i*120)); }
       await wait(1100); if(lit===GPL){ sfx.cheer(); const stg=$('#s-pattern .stage').getBoundingClientRect(); for(let k=0;k<6;k++) setTimeout(()=>confetti($('#s-pattern .stage'),Math.random()*stg.width,stg.height*0.3,16),k*140); await wait(400); showPReward(lvBefore,wBefore); await wait(3600); preward.classList.add('hidden'); } round(); }
     else { sfx.hmm(); c.classList.remove('wobble'); c.offsetHeight; c.classList.add('wobble'); idleArm(()=>choices.querySelector('[data-e="'+answer+'"]'),{slow:true,glowAt:8000,handAt:14000}); } }
-  $('#psay').onclick=()=>{ ctx(); sfx.boop(); saySeq(seq.map((e,i)=>i===gap?'what?':nameOf(e))); };
+  $('#psay').onclick=()=>{ ctx(); sfx.boop(); /* Danny, December 11: the gap reads as an instruction. Last: names, pause, "What friend comes next?" Middle: "blank" in the gap, pause, "What friend goes in the blank?" */
+    const last=gap===seq.length-1; saySeq([...seq.flatMap((e,i)=>i===gap?(last?[]:['blank']):[nameOf(e)]), 700, last?'What friend comes next?':'What friend goes in the blank?']); };
   function pfit(){ const st=$('#s-pattern .stage'), r=st.getBoundingClientRect(); if(!r.width) return; st.style.setProperty('--pk',Math.max(1,Math.min(2,Math.min(r.width/420,r.height/360))).toFixed(3)); }
   addEventListener('resize',()=>{ if(current==='pattern') requestAnimationFrame(pfit); });
   return { enter(){ pfit(); requestAnimationFrame(pfit); round(); }, leave(){ idleClear(); }, async demo(tap,stopped){ saySeq(['Watch me.',...seq.filter((e,i)=>i!==gap).map(nameOf)]); await wait(600); if(stopped()) return; await tap(choices.querySelector('[data-e="'+answer+'"]')); await wait(1200); } };
