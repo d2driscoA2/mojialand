@@ -2826,6 +2826,75 @@ for (const [st, title] of [[403, 'This pass is on 5 devices'], [410, 'This link 
   await ctx.close();
 }
 
+// Release 1.7 #81 (Danny, December 11): after a sign scan, a calm home strip leads grown-ups to the Home Screen card.
+{
+  const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1';
+  const DESK = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15';
+  const shares = [];
+  const open81 = async ({ ua, url, standalone, desk, day }) => {
+    const { ctx, page } = await newPage(desk ? { userAgent: ua, isMobile: false, hasTouch: false, viewport: { width: 1280, height: 900 } } : { userAgent: ua });
+    await page.addInitScript(([sa, d]) => { if (sa) Object.defineProperty(navigator, 'standalone', { get: () => true });
+      navigator.share = (o) => { window.__shared = (window.__shared || []).concat([o]); return Promise.resolve(); };
+      if (sessionStorage.getItem('s81')) return; sessionStorage.setItem('s81', '1'); localStorage.setItem('mojia.demos', 'false'); localStorage.setItem('mojia.welcomed', 'true'); if (d) localStorage.setItem('mojia.signHSday', JSON.stringify(d)); }, [!!standalone, day || '']);
+    await page.goto(base + (url || '/play/?c=spot07')); await page.click('#splash'); await page.waitForTimeout(400);
+    return { ctx, page };
+  };
+  const game = async (page) => { await page.evaluate(() => document.querySelector('#s-home [data-go="bounce"]').click()); await page.waitForTimeout(300); };
+  const home = async (page) => { await page.evaluate(() => document.querySelector('#s-bounce [data-go="home"]').click()); await page.waitForTimeout(300); };
+  const strip = (page) => page.isVisible('#pwSignHS');
+  let { ctx, page } = await open81({ ua: UA });
+  check('1.7 #81 sign scan: the label leaves the address; no strip before a game', !/c=spot07/.test(page.url()) && !(await strip(page)));
+  await game(page);
+  check('1.7 #81 never inside a game', !(await page.isVisible('#pwSignHS')));
+  await home(page);
+  check('1.7 #81 iPhone Safari after a game on a sign session: the strip shows on home', await strip(page) && /Grown-ups: take Mojialand home/.test(await page.textContent('#pwSignHS')));
+  const st81 = await page.textContent('#pwSignHS');
+  check('1.7 #81 the strip shows no price and no outside link', !/\$|\d+\.\d\d/.test(st81) && (await page.locator('#pwSignHS a').count()) === 0);
+  await page.screenshot({ path: path.join(SHOTS, 'sign-strip-390.png') });
+  await page.click('#pwSignGo'); await page.waitForSelector('#s-ngate:not(.hidden)');
+  check('1.7 #81 Grown-ups opens the number question first, the card stays hidden', await page.isHidden('#pwOvSign'));
+  const wrong = await page.evaluate(() => { const a = document.querySelector('#pwChoices').dataset.a; return [...document.querySelectorAll('#pwChoices .pw-choice')].find((b) => b.dataset.n !== a).dataset.n; });
+  await page.click('#pwChoices [data-n="' + wrong + '"]'); await page.waitForTimeout(600);
+  check('1.7 #81 the gate holds on a wrong answer', await page.isVisible('#s-ngate') && await page.isHidden('#pwOvSign'));
+  { const ans = await page.getAttribute('#pwChoices', 'data-a'); await page.click('#pwChoices [data-n="' + ans + '"]'); }
+  await page.waitForSelector('#pwOvSign:not(.hidden)');
+  const card = await page.textContent('#pwOvSign');
+  check('1.7 #81 card: Take Mojialand home, the line, the iPhone video, 4 steps, Send the link to myself, Not now; no price', /Take Mojialand home/.test(card) && /Add it to your Home Screen and your free days wait for you\./.test(card) && await page.isVisible('#pwSignVidWrap') && /a2hs-iphone\.mp4/.test(await page.getAttribute('#pwSignVid source', 'src')) && (await page.locator('#pwOvSign .pw-steps > div').count()) === 4 && await page.isVisible('#pwSignSend') && /Not now/.test(card) && !/\$/.test(card));
+  await page.waitForTimeout(500); await page.screenshot({ path: path.join(SHOTS, 'sign-card-390.png') });
+  await page.click('#pwSignSend'); await page.waitForTimeout(200);
+  const sh = await page.evaluate(() => window.__shared || []);
+  check('1.7 #81 Send the link to myself shares the plain /play/ address: no token, no label, no code', sh.length === 1 && sh[0].url === base + '/play/' && !/restore|c=|code|spot/i.test(JSON.stringify(sh[0])), JSON.stringify(sh));
+  await page.click('#pwSignNo'); await page.waitForTimeout(300);
+  check('1.7 #81 Not now closes the card and returns home; the strip is gone for the day', await page.isVisible('#s-home') && await page.isHidden('#pwOvSign') && !(await strip(page)));
+  await game(page); await home(page);
+  check('1.7 #81 once per scan: no strip after the next game', !(await strip(page)));
+  await page.evaluate(() => document.querySelector('#lockBtn').click()); await page.waitForSelector('#s-ngate:not(.hidden)');
+  { const ans = await page.getAttribute('#pwChoices', 'data-a'); await page.click('#pwChoices [data-n="' + ans + '"]'); }
+  await page.waitForSelector('#s-gate:not(.hidden)'); await page.waitForTimeout(300);
+  check('1.7 #81 the regular Grown-ups gear never opens the sign card', await page.isHidden('#pwOvSign'));
+  check('1.7 #81: no CSP violations or errors', page.csp.length === 0 && page.errors.length === 0, page.csp.concat(page.errors).join(' | '));
+  await ctx.close();
+  // a new scan the same day: at most once a day
+  const today = await (async () => { const r = await open81({ ua: UA, url: '/play/' }); const d = await r.page.evaluate(() => { const t = new Date(); if (t.getHours() < 4) t.setDate(t.getDate() - 1); return t.getFullYear() + '-' + (t.getMonth() + 1) + '-' + t.getDate(); }); await r.ctx.close(); return d; })();
+  ({ ctx, page } = await open81({ ua: UA, day: today }));
+  await game(page); await home(page);
+  check('1.7 #81 at most once a day: a second scan the same day shows no strip', !(await strip(page)));
+  await ctx.close();
+  ({ ctx, page } = await open81({ ua: UA, day: '2020-1-1' }));
+  await game(page); await home(page);
+  check('1.7 #81 a scan on a later day shows the strip again', await strip(page));
+  await page.click('#pwSignX'); await page.waitForTimeout(200);
+  check('1.7 #81 the X closes the strip for the day', !(await strip(page)) && (await page.evaluate(() => JSON.parse(localStorage.getItem('mojia.signHSday')))) === today);
+  await ctx.close();
+  // never on a plain visit, a campaign that is not a sign, the Home Screen app, or a computer
+  for (const [name, o] of [['a plain visit', { ua: UA, url: '/play/' }], ['a campaign label that is not a sign', { ua: UA, url: '/play/?c=mi-troy-lib-sep' }], ['the Home Screen app', { ua: UA, standalone: true }], ['a desktop browser', { ua: DESK, desk: true }]]) {
+    ({ ctx, page } = await open81(o));
+    await game(page); await home(page);
+    check('1.7 #81 no strip on ' + name, !(await strip(page)));
+    await ctx.close();
+  }
+}
+
 // Release 1.4 #32 (Danny's staging test, Oct 12): an ended 48-hour pass gets the 3 gifts, not the old friend row
 {
   const openGU3 = async (page) => { if (await page.isVisible('#splash')) { await page.click('#splash'); await page.waitForTimeout(400); } await page.click('#lockBtn'); await page.waitForSelector('#s-ngate:not(.hidden)'); const ans = await page.getAttribute('#pwChoices', 'data-a'); await page.click('#pwChoices [data-n="' + ans + '"]'); await page.waitForSelector('#s-gate:not(.hidden)'); };
