@@ -27,7 +27,7 @@ Mojialand is made by DisplayedUX, a small studio in Michigan, United States. It 
 
 ## Price
 
-- Every game is free for 7 days on each device. After that, 3 free minutes a day.
+- Every game is free for your first 7 days of play on each device (within 60 days). After that, 3 free minutes a day.
 - 30-day pass: $4.99, one-time charge, never renews.
 - Forever pass: $14.99, one-time charge.
 - Never a subscription. One pass covers up to 5 devices.

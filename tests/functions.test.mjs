@@ -808,6 +808,12 @@ test('admin-api: needs the cookie; passes, codes, support, settings', async () =
   assert.equal(st, 400);
   [st, d] = await A('settings.set', { key: 'evil', value: '1' });
   assert.equal(st, 400);
+  // Release 1.7 #82: the free window setting, 7 to 365 days
+  [st, d] = await A('settings.set', { key: 'free_window_days', value: '3' });
+  assert.equal(st, 400); assert.match(d.error, /7 to 365/i);
+  [st, d] = await A('settings.set', { key: 'free_window_days', value: '60' });
+  assert.equal(st, 200); assert.equal(db.settings.find((x) => x.key === 'free_window_days').value, 60);
+  db.settings = db.settings.filter((x) => x.key !== 'free_window_days');
   [st, d] = await A('nope', {});
   assert.equal(st, 400);
 });
@@ -817,6 +823,10 @@ test('settings: public read of play settings only', async () => {
   assert.equal(r.statusCode, 200);
   assert.deepEqual(JSON.parse(r.body), { daily_minutes: 3, daily_reset: '04:00' });
   assert.equal((await settingsFn(ev({}))).statusCode, 405);
+  // Release 1.7 #82: the game reads free_window_days
+  db.settings.push({ key: 'free_window_days', value: 60 }, { key: 'delete_ended_after_days', value: 30 });
+  assert.deepEqual(JSON.parse((await settingsFn(ev({}, {}, 'GET'))).body), { daily_minutes: 3, daily_reset: '04:00', free_window_days: 60 }, 'admin-only keys stay private');
+  db.settings = db.settings.filter((x) => !['free_window_days', 'delete_ended_after_days'].includes(x.key));
 });
 
 // ---------------------------------------------------------------- analytics
