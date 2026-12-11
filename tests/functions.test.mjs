@@ -662,6 +662,12 @@ test('#2 gift codes by batch: labels, campaigns, tabs, sort, batch rows, notes',
   assert.ok(db.calls.slice(-2).some((c) => c.includes('order=ends_at.asc.nullslast')));
   [st, d] = await A('passes.list', { q: 'fair-oct' });
   assert.equal(d.passes.length, 6, 'search finds a campaign by label');
+  // Release 1.7 #53: a quote mark or backslash in the search returns results, not an error
+  [st, d] = await A('passes.list', { q: '"fair-oct"' });
+  assert.equal(st, 200); assert.equal(d.passes.length, 6, 'quotes are dropped from the search');
+  assert.ok(!/%22|%5C/.test(db.calls.at(-1)), 'no quote or backslash reaches the database filter');
+  [st, d] = await A('passes.list', { q: 'fair\\-oct' });
+  assert.equal(st, 200); assert.equal(d.passes.length, 6, 'backslash dropped');
   [st, d] = await A('passes.list', { batch: 'in-fair-oct', tab: 'gifts' });
   assert.equal(d.passes.length, 6);
 });
