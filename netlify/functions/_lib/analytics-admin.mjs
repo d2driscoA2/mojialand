@@ -384,6 +384,9 @@ export async function campaignsView(now = Date.now()) {
   const today = localDate(now);
   const list = (Array.isArray(src.campaigns) ? src.campaigns : []).map((c) => ({
     label: c.label, name: c.name, note: c.note || '', active: c.active !== false, created_at: c.created_at,
+    // Release 1.7 #78: counter sign fields. Business place names only, never people.
+    kind: c.kind === 'sign' ? 'sign' : 'campaign', place: c.place || '', city: c.city || '', state: c.state || '',
+    sign_status: c.kind === 'sign' ? (SIGN_STATUS.includes(c.sign_status) ? c.sign_status : 'not_placed') : null, placed_at: c.placed_at || null,
     start: localDate(new Date(c.created_at).getTime()),
     open: 0, play: 0, gift: 0, pass48: 0, forever: 0, daysSum: 0, daily: {}, places: [], other: 0,
   }));
@@ -432,6 +435,65 @@ export async function createCampaign({ name, label, note }) {
   const { data: have } = await rest('GET', 'campaigns?label=eq.' + encodeURIComponent(lb) + '&select=label&limit=1');
   if (Array.isArray(have) && have.length) throw new Error('that label is taken. Try adding a month, like -oct');
   await rest('POST', 'campaigns', { body: { label: lb, name: nm, note: String(note || '').trim().slice(0, 200) || null }, prefer: 'return=minimal' });
+  return { label: lb };
+}
+
+// Release 1.7 #78: edit a campaign (name, note) and a counter sign's place and status.
+// Data rule: place names of businesses only. No people's names, phone numbers or email.
+export const SIGN_STATUS = ['not_placed', 'placed', 'removed'];
+const PHONE_RE = /(\d[\s().+-]*){7,}/;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+function plainText(v, max, what) {
+  const t = String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+  if (t.length > max) throw new Error(what + ' is too long (up to ' + max + ' letters)');
+  if (/@/.test(t) || PHONE_RE.test(t)) throw new Error('no email addresses or phone numbers in ' + what + '. Business place names only');
+  return t;
+}
+export async function updateCampaign(input, now = Date.now()) {
+  const lb = String(input.label || '');
+  if (!LABEL_RE.test(lb)) throw new Error('bad label');
+  const { data: have } = await rest('GET', 'campaigns?label=eq.' + encodeURIComponent(lb) + '&select=label,kind,sign_status,place,city,placed_at&limit=1');
+  const cur = Array.isArray(have) && have[0];
+  if (!cur) throw new Error('no campaign has that label');
+  const has = (k) => Object.prototype.hasOwnProperty.call(input, k);
+  const body = {};
+  if (has('name')) { const nm = plainText(input.name, 60, 'the name'); if (!nm) throw new Error('add a name so you know which event this is'); body.name = nm; }
+  if (has('note')) body.note = plainText(input.note, 500, 'the note') || null;
+  let kind = cur.kind === 'sign' ? 'sign' : 'campaign';
+  if (has('kind')) {
+    if (input.kind !== 'sign' && input.kind !== 'campaign') throw new Error('kind is campaign or sign');
+    kind = input.kind; body.kind = kind;
+  }
+  if (has('place')) body.place = plainText(input.place, 80, 'the place') || null;
+  if (has('city')) body.city = plainText(input.city, 60, 'the city') || null;
+  if (has('state')) {
+    const st = String(input.state || '').trim().toUpperCase();
+    if (st && !/^[A-Z]{2}$/.test(st)) throw new Error('use the 2-letter state, like MI');
+    body.state = st || null;
+  }
+  const sign = ['place', 'city', 'state', 'sign_status', 'placed_at'].some(has);
+  if (sign && kind !== 'sign') throw new Error('only a counter sign has a place');
+  if (has('sign_status')) {
+    if (!SIGN_STATUS.includes(input.sign_status)) throw new Error('status is not placed, placed or removed');
+    body.sign_status = input.sign_status;
+    if (input.sign_status === 'placed') {
+      const place = has('place') ? body.place : cur.place, city = has('city') ? body.city : cur.city;
+      if (!place || !city) throw new Error('add the place name and the city');
+      if (!has('placed_at') && cur.sign_status !== 'placed') body.placed_at = localDate(now);
+    }
+    if (input.sign_status === 'not_placed' && !has('placed_at')) body.placed_at = null;
+  }
+  if (has('placed_at')) {
+    const d = String(input.placed_at || '');
+    if (d && (!DATE_RE.test(d) || d > localDate(now) || Number.isNaN(Date.parse(d)))) throw new Error('use a date on or before today');
+    body.placed_at = d || null;
+  }
+  if (has('kind')) {
+    if (kind === 'sign' && !cur.sign_status && !has('sign_status')) body.sign_status = 'not_placed';
+    if (kind === 'campaign') Object.assign(body, { sign_status: null, place: null, city: null, state: null, placed_at: null });
+  }
+  if (!Object.keys(body).length) throw new Error('nothing to change');
+  await rest('PATCH', 'campaigns?label=eq.' + encodeURIComponent(lb), { body, prefer: 'return=minimal' });
   return { label: lb };
 }
 

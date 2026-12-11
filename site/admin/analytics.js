@@ -132,6 +132,15 @@
   </section>
 
   <section id="anCampaigns" hidden style="display:grid;gap:16px">
+    <div class="anCard" style="display:grid;gap:12px" id="anSignsCard" hidden>
+      <div class="anHead"><h2>Counter signs</h2><span class="anMuted" id="anSignsSum"></span></div>
+      <div class="anSignBar">
+        <div class="anSeg" role="group" aria-label="Show signs" id="anSignF"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="not_placed" aria-pressed="false">Not placed</button><button type="button" data-f="placed" aria-pressed="false">Placed</button><button type="button" data-f="removed" aria-pressed="false">Removed</button></div>
+        <div class="anSeg" role="group" aria-label="Sort signs" id="anSignS"><button type="button" data-s="opens" aria-pressed="true">Most opens</button><button type="button" data-s="num" aria-pressed="false">Number</button></div>
+      </div>
+      <div class="anSigns" id="anSigns"></div>
+      <p class="anMuted" style="margin:0">Business place names only. No people's names, phone numbers or email.</p>
+    </div>
     <div class="anCard" style="display:grid;gap:12px">
       <div class="anHead"><h2>Campaigns</h2><span class="anMuted">Tap a campaign to see its results</span></div>
       <div class="anCamps" id="anCamps"></div>
@@ -667,25 +676,98 @@
   let C = [], sel = 0;
   const linkBase = () => (location.hostname === 'mojialand.com' || location.hostname === 'www.mojialand.com' ? 'https://mojialand.com' : location.origin) + '/?c=';
   const qr = (url, cell) => { try { const q = window.qrcode(0, 'M'); q.addData(url); q.make(); return q.createDataURL(cell || 3, 2); } catch (e) { return ''; } };
+  // Release 1.7 #78: a counter sign's QR opens the game (/play/?c=), the way the printed signs do (December 10).
+  const linkOf = (c) => (c && c.kind === 'sign' ? linkBase().replace(/\/\?c=$/, '/play/?c=') : linkBase()) + (c ? c.label : '');
+  const signNum = (c) => { const m = /(\d+)$/.exec(c.label); return m ? m[1] : c.label; };
+  const SIGN_WORD = { not_placed: 'Not placed', placed: 'Placed', removed: 'Removed' };
+  let signF = 'all', signS = 'opens', signOpen = '', lastState = 'MI';
   async function loadCampaigns(data) {
     let d = data;
     if (!d) { try { d = await api('campaigns.list'); setErr(''); } catch (e) { setErr(e.message); return; } }
     await mapReady;
     C = d.campaigns.map((c, i) => ({ ...c, color: CC[(d.campaigns.length - 1 - i) % CC.length] }));
     if (sel >= C.length) sel = 0;
-    $('anCamps').innerHTML = C.length ? C.map((c, i) => `<button type="button" class="anCamp${c.active ? '' : ' off'}" data-i="${i}" aria-pressed="${i === sel}"><img alt="QR code for ${esc(c.label)}" src="${qr(linkBase() + c.label, 3)}"><span style="display:grid;gap:3px;min-width:0"><span class="nm"><span class="anTag" style="background:${c.color}"></span>${esc(c.name)}</span><code>?c=${esc(c.label)}</code><span class="anMuted">${fmtN(c.open)} opens · ${fmtN(c.pass48 + c.forever)} passes · since ${fmtDay(c.start)}${c.active ? '' : ' · paused'}</span></span></button>`).join('') : '<div class="anEmpty">No campaigns yet. Make one below, then print its QR cards.</div>';
+    $('anCamps').innerHTML = C.length ? C.map((c, i) => `<button type="button" class="anCamp${c.active ? '' : ' off'}" data-i="${i}" aria-pressed="${i === sel}"><img alt="QR code for ${esc(c.label)}" src="${qr(linkOf(c), 3)}"><span style="display:grid;gap:3px;min-width:0"><span class="nm"><span class="anTag" style="background:${c.color}"></span>${esc(c.name)}</span><code>${c.kind === 'sign' ? '/play/' : ''}?c=${esc(c.label)}</code><span class="anMuted">${fmtN(c.open)} opens · ${fmtN(c.pass48 + c.forever)} passes · since ${fmtDay(c.start)}${c.active ? '' : ' · paused'}</span></span></button>`).join('') : '<div class="anEmpty">No campaigns yet. Make one below, then print its QR cards.</div>';
     $('anBoardC').hidden = !C.length;
     $('anCompareCard').hidden = !C.length;
     if (C.length) { renderBoard(); renderCompare(); }
+    renderSigns();
   }
+  // Release 1.7 #78: the Signs list. One column, big buttons: mark a sign placed in three taps and two fields.
+  function renderSigns() {
+    const all = C.filter((c) => c.kind === 'sign');
+    $('anSignsCard').hidden = !all.length;
+    if (!all.length) return;
+    const n = (st) => all.filter((c) => c.sign_status === st).length;
+    $('anSignsSum').textContent = `${n('placed')} placed · ${n('not_placed')} not placed${n('removed') ? ' · ' + n('removed') + ' removed' : ''}`;
+    const byNum = (a, b) => a.label.localeCompare(b.label, 'en', { numeric: true });
+    const list = all.filter((c) => signF === 'all' || c.sign_status === signF)
+      .sort((a, b) => (signS === 'opens' ? b.open - a.open : 0) || byNum(a, b));
+    $('anSigns').innerHTML = list.length ? list.map((c) => {
+      const st = c.sign_status, where = [c.place, [c.city, c.state].filter(Boolean).join(', ')].filter(Boolean);
+      const form = signOpen === c.label;
+      return `<div class="anSign ${st}" data-l="${esc(c.label)}">
+        <div class="sTop"><span class="sNum" aria-label="Sign ${esc(signNum(c))}">${esc(signNum(c))}</span><div class="sMain"><b>${esc(where[0] || c.name)}</b><span class="anMuted">${esc(where[1] || '?c=' + c.label)}</span></div><span class="sStat">${SIGN_WORD[st]}${c.placed_at && st !== 'not_placed' ? ' ' + fmtDay(c.placed_at) : ''}</span></div>
+        <div class="sCounts">${fmtN(c.open)} QR opens · ${fmtN(c.play)} plays · ${fmtN(c.pass48 + c.forever)} passes</div>
+        ${form ? `<form class="sForm" novalidate data-l="${esc(c.label)}">
+          <label>Place name<input name="place" maxlength="80" value="${esc(st === 'removed' ? '' : c.place)}" placeholder="Business name, like Bloom Pediatrics" autocomplete="off" required></label>
+          <div class="sTwo"><label>City<input name="city" maxlength="60" value="${esc(st === 'removed' ? '' : c.city)}" placeholder="Birmingham" autocomplete="off" required></label><label>State<input name="state" maxlength="2" value="${esc(c.state || lastState)}" autocomplete="off" autocapitalize="characters"></label></div>
+          <p class="err sErr"></p>
+          <div class="sActs"><button type="submit" class="primary">${st === 'placed' ? 'Save place' : 'Save, placed today'}</button><button type="button" class="secondary" data-a="cancel">Cancel</button></div>
+        </form>` : `<div class="sActs">${st === 'placed'
+          ? `<button type="button" class="secondary" data-a="edit">Edit place</button><button type="button" class="danger" data-a="remove">Removed</button>`
+          : `<button type="button" class="primary" data-a="place">${st === 'removed' ? 'Placed again' : 'Mark placed'}</button>`}<button type="button" class="secondary" data-a="results">Results</button></div>`}
+      </div>`;
+    }).join('') : '<div class="anEmpty">No signs with this status.</div>';
+    const f = $('anSigns').querySelector('.sForm input[name="place"]');
+    if (f) f.focus({ preventScroll: true });
+  }
+  async function signSave(body, errEl, btn) {
+    if (btn) btn.disabled = true;
+    try { const d = await api('campaigns.update', body); signOpen = ''; setErr(''); await loadCampaigns(d); return true; }
+    catch (e) { if (errEl) errEl.textContent = e.message; else setErr(e.message); if (btn) btn.disabled = false; return false; }
+  }
+  $('anSignF').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; signF = b.dataset.f; $('anSignF').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); renderSigns(); });
+  $('anSignS').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; signS = b.dataset.s; $('anSignS').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); renderSigns(); });
+  $('anSigns').addEventListener('click', async (e) => {
+    const b = e.target.closest('button[data-a]'); if (!b) return;
+    const l = b.closest('.anSign').dataset.l, c = C.find((x) => x.label === l); if (!c) return;
+    const a = b.dataset.a;
+    if (a === 'place' || a === 'edit') { signOpen = l; renderSigns(); return; }
+    if (a === 'cancel') { signOpen = ''; renderSigns(); return; }
+    if (a === 'results') { sel = C.indexOf(c); $('anCamps').querySelectorAll('.anCamp').forEach((x) => x.setAttribute('aria-pressed', String(+x.dataset.i === sel))); renderBoard(); $('anBoardC').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); return; }
+    if (a === 'remove') {
+      if (!confirm('Mark sign ' + signNum(c) + ' removed from ' + (c.place || 'its place') + '? The place, the date and the counts stay.')) return;
+      await signSave({ label: l, sign_status: 'removed' }, null, b);
+    }
+  });
+  $('anSigns').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = e.target.closest('.sForm'), l = f.dataset.l, c = C.find((x) => x.label === l);
+    const v = (k) => f.querySelector(`[name="${k}"]`).value.trim();
+    const err = f.querySelector('.sErr');
+    if (!v('place') || !v('city')) { err.textContent = 'Add the place name and the city.'; return; }
+    lastState = v('state').toUpperCase() || lastState;
+    const body = { label: l, place: v('place'), city: v('city'), state: v('state') };
+    if (c.sign_status !== 'placed') body.sign_status = 'placed';
+    await signSave(body, err, f.querySelector('button[type="submit"]'));
+  });
   function renderBoard() {
     const c = C[sel], b = $('anBoardC'), bought = c.pass48 + c.forever;
     const pctO = (v) => (c.open ? Math.round((v / c.open) * 100) + '%' : '0%');
-    const link = linkBase() + c.label;
+    const link = linkOf(c);
+    const signLine = c.kind === 'sign' ? `Sign ${esc(signNum(c))} · ${SIGN_WORD[c.sign_status]}${c.place ? ' · ' + esc(c.place) + (c.city ? ', ' + esc(c.city) : '') + (c.state ? ' ' + esc(c.state) : '') : ''}${c.placed_at && c.sign_status !== 'not_placed' ? ' · placed ' + fmtDay(c.placed_at) : ''}` : '';
     const placeRows = [...c.cities.map((x) => ({ name: x.city + ', ' + x.state, sub: x.countyName ? x.countyName + ' ' + countyWord(x.state) : '', n: x.n, ic: '📍' })), ...c.counties.map((x) => ({ name: 'Small towns in ' + x.name + ' ' + countyWord(x.state) + ', ' + x.state, sub: '', n: x.n, ic: '🗺️' })), ...Object.entries(c.rolls).map(([st, v]) => ({ name: 'Smaller places, ' + st, sub: '', n: v, ic: '➕' }))].sort((a, b) => b.n - a.n);
     const pmax = Math.max(1, ...placeRows.map((r) => r.n));
-    b.innerHTML = `<div class="anHead"><div style="min-width:0"><h2><span class="anTag" style="background:${c.color}"></span>${esc(c.name)}</h2><p>${c.note ? esc(c.note) + ' · ' : ''}Started ${fmtDay(c.start)}${c.active ? '' : ' · paused, new scans count nothing'}</p></div>
-      <div class="row"><button type="button" class="secondary" id="anPrintC">Print QR cards</button><button type="button" class="secondary" id="anCopyC">Copy link</button><button type="button" class="${c.active ? 'danger' : 'secondary'}" id="anPause">${c.active ? 'Pause' : 'Resume'}</button>${c.deletable ? '<button type="button" class="danger" id="anDelC">Delete</button>' : ''}</div></div>
+    b.innerHTML = `<div class="anHead"><div style="min-width:0"><h2><span class="anTag" style="background:${c.color}"></span>${esc(c.name)}</h2><p>${c.note ? esc(c.note) + ' · ' : ''}Started ${fmtDay(c.start)}${c.active ? '' : ' · paused, new scans count nothing'}</p>${signLine ? `<p class="anSignLine">${signLine}</p>` : ''}</div>
+      <div class="row"><button type="button" class="secondary" id="anEditC">Edit</button><button type="button" class="secondary" id="anPrintC">Print QR cards</button><button type="button" class="secondary" id="anCopyC">Copy link</button><button type="button" class="${c.active ? 'danger' : 'secondary'}" id="anPause">${c.active ? 'Pause' : 'Resume'}</button>${c.deletable ? '<button type="button" class="danger" id="anDelC">Delete</button>' : ''}</div></div>
+      <form class="anEditC" id="anEditF" novalidate hidden>
+        <label for="anEName">Name<input id="anEName" maxlength="60" value="${esc(c.name)}" autocomplete="off"></label>
+        <label for="anENote">Note to yourself<input id="anENote" maxlength="500" value="${esc(c.note)}" autocomplete="off"></label>
+        <label class="anCheck"><input type="checkbox" id="anESign"${c.kind === 'sign' ? ' checked' : ''}> Counter sign (one QR sign on a front desk)</label>
+        <p class="err" id="anEErr"></p>
+        <div class="row"><button type="submit" class="primary">Save</button><button type="button" class="secondary" id="anECancel">Cancel</button></div>
+      </form>
       <div class="anLinkbox"><img alt="QR code" src="${qr(link, 4)}"><div style="display:grid;gap:4px;min-width:0"><span class="anMuted">QR code opens</span><code>${esc(link)}</code><span class="anMuted" id="anCopyOk"></span></div></div>
       <div class="anFunnel">
         <div class="anStep"><div class="l">QR opens</div><div class="n">${fmtN(c.open)}</div><div class="s">first open per device</div></div>
@@ -701,6 +783,19 @@
       </div>`;
     const m = makeMap($('anCampMap'), { label: 'Map of places reached by this campaign', panel: $('anCampPlaces'), badge: true, unit: 'opens', value: (x) => x.n, color: () => c.color, emoji: () => '📍' });
     m.render({ cities: c.cities, counties: c.counties, rolls: c.rolls, states: [] }).then(() => { if (inLakes([...c.cities, ...c.counties])) m.zoomTo('lakes'); });
+    $('anEditC').addEventListener('click', () => { $('anEditF').hidden = false; $('anEName').focus(); });
+    $('anECancel').addEventListener('click', () => { $('anEditF').hidden = true; $('anEErr').textContent = ''; });
+    $('anEditF').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const body = { label: c.label, name: $('anEName').value, note: $('anENote').value };
+      const kind = $('anESign').checked ? 'sign' : 'campaign';
+      if (kind !== c.kind) {
+        if (kind === 'campaign' && c.place && !confirm('Stop treating ' + c.label + ' as a counter sign? Its place and date clear. The counts stay.')) return;
+        body.kind = kind;
+      }
+      const btn = e.target.querySelector('button[type="submit"]'); btn.disabled = true;
+      try { loadCampaigns(await api('campaigns.update', body)); setErr(''); } catch (err) { $('anEErr').textContent = err.message; btn.disabled = false; }
+    });
     $('anCopyC').addEventListener('click', async () => { let ok = false; try { await navigator.clipboard.writeText(link); ok = true; } catch (e) {} $('anCopyOk').textContent = ok ? 'Link copied.' : 'Copy failed. Select the link above.'; });
     $('anPause').addEventListener('click', async (e) => { e.target.disabled = true; try { loadCampaigns(await api('campaigns.active', { label: c.label, active: !c.active })); } catch (err) { setErr(err.message); e.target.disabled = false; } });
     // Release 1.6 #74: Delete shows only on an empty campaign (no codes, no counts). The server checks again.

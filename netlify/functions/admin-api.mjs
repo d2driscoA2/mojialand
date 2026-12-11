@@ -8,7 +8,7 @@ import { buildEmail, sendEmail, adminShareText } from './_lib/email.mjs';
 import { friendPass } from './_lib/friend.mjs';
 import { getStripe } from './_lib/stripe.mjs';
 import { pushReady, readSubscription, MODES, alertMode, pushAll, sendPush, summaryText, michiganDay } from './_lib/push.mjs';
-import { liveView, historyView, websiteView, campaignsView, createCampaign, setCampaignActive } from './_lib/analytics-admin.mjs';
+import { liveView, historyView, websiteView, campaignsView, createCampaign, setCampaignActive, updateCampaign } from './_lib/analytics-admin.mjs';
 import { LABEL_RE } from './_lib/analytics.mjs';
 import { lengthOf } from './_lib/kinds.mjs';
 import { FRIEND_BATCH } from './_lib/friend.mjs';
@@ -480,6 +480,8 @@ const actions = {
   async 'campaigns.list'() { return campaignsOut(); },
   async 'campaigns.create'(input) { await createCampaign(input); return campaignsOut(); },
   async 'campaigns.active'(input) { await setCampaignActive(input); return campaignsOut(); },
+  // Release 1.7 #78: Edit (name, note) on every campaign; Placed and Removed on counter signs.
+  async 'campaigns.update'(input) { await updateCampaign(input); return campaignsOut(); },
   // Release 1.6 #74: delete an empty campaign so its label is free again.
   async 'campaigns.delete'({ label }) {
     const lb = cleanBatch(label);

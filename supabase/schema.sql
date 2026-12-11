@@ -249,6 +249,23 @@ create table if not exists public.campaigns (
   active     boolean not null default true,
   created_at timestamptz not null default now()
 );
+-- Release 1.7 #78: counter signs. Business place names only, never people. Full steps: release-1.7-signs.sql.
+alter table public.campaigns add column if not exists kind text not null default $$campaign$$;
+alter table public.campaigns add column if not exists place text;
+alter table public.campaigns add column if not exists city text;
+alter table public.campaigns add column if not exists state text;
+alter table public.campaigns add column if not exists sign_status text;
+alter table public.campaigns add column if not exists placed_at date;
+alter table public.campaigns drop constraint if exists campaigns_kind_check;
+alter table public.campaigns add constraint campaigns_kind_check check (kind in ($$campaign$$, $$sign$$));
+alter table public.campaigns drop constraint if exists campaigns_sign_check;
+alter table public.campaigns add constraint campaigns_sign_check check (
+  (kind = $$campaign$$ and sign_status is null)
+  or (kind = $$sign$$ and sign_status in ($$not_placed$$, $$placed$$, $$removed$$)));
+alter table public.campaigns drop constraint if exists campaigns_place_check;
+alter table public.campaigns add constraint campaigns_place_check check (
+  coalesce(char_length(place), 0) <= 80 and coalesce(char_length(city), 0) <= 60
+  and (state is null or (char_length(state) = 2 and state !~ $$[^A-Z]$$)));
 
 -- Campaign results per hour. event: open (first QR open on a device),
 -- play (first game after that), gift (gift code used), pass48, forever.

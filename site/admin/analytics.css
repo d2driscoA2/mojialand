@@ -120,6 +120,30 @@
 #anRoot .anCamp img{width:64px;height:64px;display:block;image-rendering:pixelated;border-radius:8px}
 #anRoot .anCamp .nm{font-weight:900;color:var(--deep);font-size:15px}
 #anRoot .anCamp code{font:800 12px ui-monospace,Menlo,Consolas,monospace;color:var(--purple);word-break:break-all}
+/* Release 1.7 #78: Signs list, phone first */
+#anRoot .anSignBar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#anRoot .anSigns{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+#anRoot .anSign{border:2px solid var(--line);border-radius:18px;padding:12px;display:grid;gap:8px;background:#fff;min-width:0}
+#anRoot .anSign.placed{border-color:#72D69A}
+#anRoot .anSign.removed{opacity:.75}
+#anRoot .anSign .sTop{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center}
+#anRoot .anSign .sNum{width:44px;height:44px;border-radius:12px;background:#FFC83D;color:var(--ink);font:900 18px Nunito,sans-serif;display:grid;place-items:center}
+#anRoot .anSign .sMain{display:grid;min-width:0}
+#anRoot .anSign .sMain b{color:var(--deep);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#anRoot .anSign .sStat{font:900 12px Nunito,sans-serif;border-radius:999px;padding:5px 10px;background:#F3ECFC;color:var(--deep);white-space:nowrap}
+#anRoot .anSign.placed .sStat{background:#E3F7EB;color:#1F6B3F}
+#anRoot .anSign .sCounts{font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}
+#anRoot .anSign .sActs{display:flex;gap:8px;flex-wrap:wrap}
+#anRoot .anSign .sActs button{flex:1 1 88px;min-height:48px;padding-left:8px;padding-right:8px}
+#anRoot .anSign .sForm{display:grid;gap:10px}
+#anRoot .anSign .sForm input{min-height:48px;font-size:16px}
+#anRoot .anSign .sTwo{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:10px}
+#anRoot .anSign .sTwo input[name="state"]{text-transform:uppercase;text-align:center}
+#anRoot .anEditC{display:grid;gap:10px;border:2px dashed var(--line);border-radius:18px;padding:12px}
+#anRoot .anCheck{display:flex;gap:8px;align-items:center}
+#anRoot .anCheck input{width:22px;height:22px;accent-color:var(--purple)}
+#anRoot .anSignLine{margin:4px 0 0;font-weight:800;color:var(--deep)}
+@media (max-width:560px){ #anRoot .anSigns{grid-template-columns:1fr} #anRoot .anSignBar .anSeg{width:100%} #anRoot .anSignBar .anSeg button{flex:1 1 auto} }
 #anRoot .anTag{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 #anRoot .anFunnel{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
 #anRoot .anStep{background:#F3ECFC;border-radius:16px;padding:12px}
