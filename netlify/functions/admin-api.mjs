@@ -164,7 +164,8 @@ const actions = {
     const s = String(q || '').trim();
     let filter = PASS_TABS[tab] || '';
     if (s) {
-      const safe = s.replace(/[%*,()]/g, '');
+      // Release 1.7 #53: double quotes and backslashes broke the or=() filter.
+      const safe = s.replace(/[%*,()"\\]/g, '');
       if (/^[A-Za-z0-9]{4}$/.test(safe)) filter += '&code_last4=eq.' + enc(safe.toUpperCase());
       else if (s.startsWith('cs_')) filter += '&stripe_session_id=eq.' + enc(s);
       else if (safe) filter += '&or=' + enc('(email.ilike.*' + safe + '*,batch.ilike.*' + safe + '*,note.ilike.*' + safe + '*)');
