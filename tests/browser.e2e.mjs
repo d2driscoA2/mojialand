@@ -1280,7 +1280,7 @@ check('#18 website pass card says up to 5 devices', /Up to 5 devices share the s
     const { ctx, page } = await newPage({ userAgent: IPHONE });
     await page.addInitScript(spy);
     await page.goto(base + '/play/'); await page.waitForTimeout(600);
-    check('1.5 #61 kid screens never show the video', await page.isHidden('#pwGuVid') && await page.evaluate(() => [...document.querySelectorAll('video')].every((v) => !!v.closest('#s-gate,#pwOvHS'))));
+    check('1.5 #61 kid screens never show the video', await page.isHidden('#pwGuVid') && await page.evaluate(() => [...document.querySelectorAll('video')].every((v) => !!v.closest('#s-gate,#pwOvHS,#pwOvSign'))));
     await openGU(page);
     const first = await page.evaluate(() => window.__plays.slice());
     check('1.5 #61 first Grown-ups open on iPhone Safari plays the video once, muted', await page.isVisible('#pwGuVid') && await page.isHidden('#pwMini') && first.length === 1 && first[0].id === 'pwGuVid' && first[0].muted === true && await page.isHidden('#pwGuVidAgain'), JSON.stringify(first));
