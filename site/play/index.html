@@ -517,6 +517,12 @@ textarea.pw-in{resize:none;min-height:88px}
 /* Grown-up screens stay a readable column on wide screens; the games take the full width. */
 @media (min-width:600px){#s-gate,#s-rest,#s-ngate,#s-plans,#s-allset{padding-left:max(16px,calc((100% - 560px)/2));padding-right:max(16px,calc((100% - 560px)/2))}.pw-ov{align-items:center;justify-content:center;padding:16px}.pw-ov .pw-card{max-width:520px;border-radius:28px}}
 .pw-steps{display:grid;gap:8px;text-align:left}
+/* Release 1.7 #81: the calm home strip after a sign scan; the card sits behind the grown-up number question */
+.pw-signhs{display:flex;align-items:center;gap:8px;margin:4px 12px 6px;padding:8px 8px 8px 12px;border-radius:18px;background:linear-gradient(135deg,#F3ECFC,#FFF1C9);border:2px solid var(--purple);font-size:14px;color:var(--purple-d)}
+.pw-signhs[hidden]{display:none}
+.pw-signhs b{flex:1;min-width:0;font-family:var(--display);font-weight:900;line-height:1.2}
+.pw-signgo{flex:none;background:var(--purple);color:var(--white);border:0;border-radius:999px;min-height:44px;padding:8px 14px;font-family:var(--display);font-weight:900;font-size:14px;cursor:pointer}
+.pw-signx{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--white);color:var(--purple-d);font-size:16px;font-weight:900;cursor:pointer}
 .pw-steps div{display:flex;gap:10px;align-items:center;background:var(--cream);border-radius:14px;padding:8px 10px;font-size:14px;font-weight:800;color:var(--ink)}
 .pw-steps b{flex:none;width:34px;height:34px;border-radius:10px;background:var(--white);display:grid;place-items:center;font-size:18px;box-shadow:var(--shadow)}
 .pw-steps b img{width:26px;height:26px;border-radius:7px;display:block}
@@ -911,6 +917,7 @@ html.lite #s-home *,html.lite #s-home *::before,html.lite #s-home *::after{anima
 <section class="screen" id="s-home">
   <div class="homehead"><span class="pw-home-chip"><span class="pw-chip" data-chip role="timer"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="none" stroke="#F3ECFC" stroke-width="6"/><circle class="arc" cx="18" cy="18" r="14" fill="none" stroke="#FFC83D" stroke-width="6" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="0" transform="rotate(-90 18 18)"/></svg><span class="t">15:00</span></span></span><button class="pill grown" id="lockBtn" style="position:absolute;top:0;right:0;z-index:5" aria-label="Grown-ups"><span class="hold"></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7138D1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg><span class="gl">Grown-ups</span></button><img class="wordmark" src="/logo/wordmark.png" width="212" height="77" alt="Mojialand" draggable="false"><div class="tagline" aria-hidden="true"><span>PLAY</span><i style="background:var(--pink)"></i><span>CREATE</span><i style="background:var(--yellow)"></i><span>EXPLORE</span><i style="background:var(--blue)"></i><span>TOGETHER</span></div></div>
   
+  <div class="pw-signhs" id="pwSignHS" hidden><span aria-hidden="true">🏠</span><b>Grown-ups: take Mojialand home</b><button type="button" class="pw-signgo" id="pwSignGo">Grown-ups</button><button type="button" class="pw-signx" id="pwSignX" aria-label="Close for today">✕</button></div>
   <div class="stage" id="canvas"><img class="watermark" src="/logo/monogram-watermark.png" alt="" draggable="false"><div class="hint">Tap anywhere to stamp!</div><button class="pill danger" id="clearHome" aria-label="Clear the picture" style="position:absolute;right:12px;top:8px;height:40px;z-index:5"><span class="e" style="font-size:16px">🗑️</span>Clear</button></div>
   <div class="tray" id="tray"></div>
   <div class="hgames"><div id="hfeat"></div><div class="hgrid" id="hgrid"></div></div>
@@ -1103,6 +1110,19 @@ html.lite #s-home *,html.lite #s-home *::before,html.lite #s-home *::after{anima
   <p style="font-size:12px">Your pass comes along with it. Android and computers show one Install button instead.</p>
   <button class="pw-secondary" data-pw-close>Got it</button>
 </div></div>
+<div class="pw-ov hidden" id="pwOvSign" role="dialog" aria-label="Take Mojialand home"><div class="pw-card">
+  <h3>Take Mojialand home</h3>
+  <p>Add it to your Home Screen and your free days wait for you.</p>
+  <div class="pw-ovvid" id="pwSignVidWrap"><video id="pwSignVid" muted playsinline preload="none" controls poster="/img/a2hs-iphone-poster.jpg" aria-label="Video: the four taps that put Mojialand on your Home Screen"><source src="/img/a2hs-iphone.mp4" type="video/mp4"></video></div>
+  <div class="pw-steps">
+    <div><b aria-hidden="true">⬆️</b>In Safari, tap the Share button</div>
+    <div><b aria-hidden="true">➕</b>Tap "Add to Home Screen"</div>
+    <div><b aria-hidden="true">🔛</b>Keep "Open as Web App" switched on</div>
+    <div><b aria-hidden="true"><img src="/logo/icon-180.png" alt=""></b>Tap Add. Mojialand sits with your apps.</div>
+  </div>
+  <button class="pw-secondary" id="pwSignSend" hidden>Send the link to myself</button>
+  <button class="pw-primary" id="pwSignNo">Not now</button>
+</div></div>
 <div class="pw-ov hidden" id="pwOvCode" role="dialog" aria-label="Have a code?"><div class="pw-card">
   <h3>Have a code?</h3>
   <p>Pass codes, gift codes and discount codes all go here.</p>
@@ -1281,7 +1301,7 @@ const PS=(function(){
   function send(o){ if(SETTINGS.play_counts_off===1) return; /* Release 1.4 #14: busy-day switch */ try{ const s=JSON.stringify(o); if(navigator.sendBeacon&&navigator.sendBeacon('/api/ping',new Blob([s],{type:'application/json'}))) return; fetch('/api/ping',{method:'POST',headers:{'Content-Type':'application/json'},body:s,keepalive:true,credentials:'same-origin'}).catch(()=>{}); }catch(e){} }
   function camp(){ const c=store.get('camp',null); return c&&typeof c.l==='string'&&LRE.test(c.l)&&Date.now()-c.t<WEEK?c:null; }
   // A QR card link (?c=event-label): remember the event name for 7 days, count the first open once.
-  try{ const u=new URL(location.href), c=u.searchParams.get('c'); if(c!=null){ u.searchParams.delete('c'); history.replaceState(null,'',u.pathname+u.search+u.hash); const l=c.toLowerCase(); const old=camp(); if(LRE.test(l)&&(!old||old.l!==l)){ store.set('camp',{l,t:Date.now()}); send({e:'camp',c:l}); } } }catch(e){}
+  try{ const u=new URL(location.href), c=u.searchParams.get('c'); if(c!=null){ u.searchParams.delete('c'); history.replaceState(null,'',u.pathname+u.search+u.hash); const l=c.toLowerCase(); if(/^spot\d{2,3}$/.test(l)) try{ sessionStorage.setItem('mojia.signScan',l); }catch(e){} /* Release 1.7 #81: a counter sign scan, this session only */ const old=camp(); if(LRE.test(l)&&(!old||old.l!==l)){ store.set('camp',{l,t:Date.now()}); send({e:'camp',c:l}); } } }catch(e){}
   // First start on a new device: one ping with no game, no label, nothing about the child. It buzzes the admin's phone.
   // The iPhone Home Screen app keeps its own storage, so it never counts again as new.
   try{ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1); if(FRESH&&!(ios&&mode()==='app')&&!store.get('firstSent',false)){ store.set('firstSent',true); send({e:'first'}); } }catch(e){}
@@ -4606,6 +4626,27 @@ const pay=(function(){
   $('#pwGuVidAgain').addEventListener('click',()=>{ ctx(); playVid($('#pwGuVid')); });
   $('#pwGuVid').addEventListener('ended',()=>{ $('#pwGuVidAgain').hidden=false; });
   $('#pwOvHS').addEventListener('click',e=>{ if(e.target.closest('[data-pw-close]')||e.target===$('#pwOvHS')) try{ $('#pwOvVid').pause(); }catch(err){} });
+  /* Release 1.7 #81 (Danny, December 11): after a counter sign scan (?c=spotNN), a calm strip on the home screen after a game:
+     "Grown-ups: take Mojialand home". Grown-ups opens the number question, then the card with the #61 video and steps.
+     iPhone and iPad Safari only: never in the Home Screen app, never on a computer. Once per sign scan, at most once a day.
+     The ✕, Not now and the card all close it for the day. No price, no outside link; the share row sits behind the gate. */
+  let prevScr='', signCard=false;
+  const signScan=()=>{ try{ return sessionStorage.getItem('mojia.signScan')||''; }catch(e){ return ''; } };
+  const signOff=()=>{ store.set('signHSday',playDay(Date.now())); try{ sessionStorage.setItem('mojia.signHSdone','1'); }catch(e){} $('#pwSignHS').hidden=true; };
+  function signNote(name){ const strip=$('#pwSignHS'); if(name!=='home') return;
+    let done=''; try{ done=sessionStorage.getItem('mojia.signHSdone')||''; }catch(e){}
+    if(done||!signScan()||standalone()||!vidDevice()||store.get('signHSday','')===playDay(Date.now())) { if(!done) strip.hidden=true; return; }
+    if(strip.hidden&&!(prevScr&&prevScr!=='home'&&PLAY.has(prevScr))) return; /* first shows after a game ends, never inside one */
+    strip.hidden=false; }
+  $('#pwSignGo').addEventListener('click',()=>{ ctx(); sfx.boop(); signCard=true; openGate('gate','home'); });
+  $('#pwSignX').addEventListener('click',()=>{ ctx(); sfx.boop(); signOff(); });
+  function showSignCard(){ signOff(); const ok=setVid($('#pwSignVid'),$('#pwSignVidWrap')); $('#pwSignVidWrap').hidden=!ok;
+    $('#pwSignSend').hidden=!navigator.share; $('#pwOvSign').classList.remove('hidden'); if(ok) playVid($('#pwSignVid')); }
+  const signClose=()=>{ try{ $('#pwSignVid').pause(); }catch(e){} $('#pwOvSign').classList.add('hidden'); go('home'); };
+  $('#pwSignNo').addEventListener('click',()=>{ ctx(); sfx.boop(); signClose(); });
+  /* Send the link to myself: the phone's own share sheet, grown-up side only. A fixed address with no pass token, no label,
+     nothing about the family (Security review 1.5 share rule). Nothing collected, nothing stored. */
+  $('#pwSignSend').addEventListener('click',async()=>{ ctx(); sfx.boop(); try{ await navigator.share({title:'Mojialand',text:'Mojialand: picture games for kids 3 and up.',url:location.origin+'/play/'}); }catch(e){} });
 
   /* All set: shown once after /pass/done/ saves a verified pass */
   function showAllset(){ const a=store.get('allset',null); try{ localStorage.removeItem('mojia.allset'); }catch(e){}
@@ -4815,7 +4856,7 @@ const pay=(function(){
   /* Release 1.6 #76: one Settings row opens Voice, Sounds, How-to-play cards, Sound check and Show cards again. Closed on each visit. */
   function setSets(open){ $('#guSets').hidden=!open; $('#guSetBtn').setAttribute('aria-expanded',String(open)); }
   $('#guSetBtn').addEventListener('click',()=>{ ctx(); sfx.boop(); setSets($('#guSets').hidden); });
-  function onScreen(name){ if(PLAY.has(name)&&name!=='home') addPlayDay(); /* Release 1.7 #82 */ if(name==='ngate'){ newGate(); } else if(name==='plans') buildPlans(); else if(name==='gate'){ setSets(false); buildGU(); } if(name!=='rest') $('#pwZeroChip').classList.remove('shake'); $$('.pw-ov').forEach(o=>o.classList.add('hidden')); paintChips(); }
+  function onScreen(name){ if(PLAY.has(name)&&name!=='home') addPlayDay(); /* Release 1.7 #82 */ signNote(name); prevScr=name; /* Release 1.7 #81 */ if(name==='ngate'){ newGate(); } else if(name==='plans') buildPlans(); else if(name==='gate'){ setSets(false); buildGU(); } if(name!=='rest') $('#pwZeroChip').classList.remove('shake'); $$('.pw-ov').forEach(o=>o.classList.add('hidden')); paintChips(); if(name==='gate'&&signCard){ signCard=false; showSignCard(); } else if(name!=='ngate') signCard=false; /* Release 1.7 #81 */ }
   async function start(route){ deviceId(); rollDay(); await restoreFromUrl(); await verifyStored(); ackEnd(getPass()); paintChips(); checkPass();
     if(route==='allset'&&showAllset()){} else if(route==='passes') openGate('plans','home'); else if(blocked()) showRest();
     setInterval(tick,1000); }
