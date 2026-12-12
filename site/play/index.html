@@ -1461,7 +1461,7 @@ homeRender(); requestAnimationFrame(homeSize);
 /* ---------- GATE ---------- */
 function bindSwitch(id,key){ const s=$(id); s.setAttribute('aria-checked',String(settings[key])); s.onclick=()=>{ settings[key]=!settings[key]; s.setAttribute('aria-checked',String(settings[key])); store.set(key,settings[key]); sfx.boop(); }; }
 bindSwitch('#swVoice','voice'); bindSwitch('#swSound','sound'); bindSwitch('#swDemos','demos'); syncDemoSwitch(); $('#swDemos').addEventListener('click',syncDemoSwitch);
-$('#sndTest').onclick=()=>{ unlock(); const a=ctx(); sfx.chime(); sayAlways('Hello! Can you hear me?'); setTimeout(()=>{ $('#sndInfo').textContent='Audio: '+(a?a.state:'unavailable')+' · Sounds '+(settings.sound?'on':'off')+' · Voice '+(settings.voice?'on':'off')+(('speechSynthesis' in window)?'':' · no speech'); },300); };
+$('#sndTest').onclick=()=>{ unlock(); const a=ctx(); sfx.chime(); sayAlways('Hello! Can you hear me?'); setTimeout(()=>{ $('#sndInfo').textContent='Audio: '+(a?a.state:'unavailable')+' · Sounds '+(settings.sound?'on':'off')+' · Voice '+(settings.voice?'on':'off'); },300); }; /* Security and Legal, December 11: no device-speech hint; the game uses only our voice files. */
 $('#resetDemos').onclick=()=>{ demoDone={}; store.set('demoDone',{}); settings.demos=true; store.set('demos',true); syncDemoSwitch(); sfx.chime(); $('#resetDemos').textContent='Done'; setTimeout(()=>$('#resetDemos').textContent='Reset',1200); };
 
 /* ---------- PATTERN ---------- */
