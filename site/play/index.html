@@ -1112,7 +1112,7 @@ html.lite #s-home *,html.lite #s-home *::before,html.lite #s-home *::after{anima
 </div></div>
 <div class="pw-ov hidden" id="pwOvSign" role="dialog" aria-label="Take Mojialand home"><div class="pw-card">
   <h3>Take Mojialand home</h3>
-  <p>Add it to your Home Screen and your free days wait for you.</p>
+  <p>Add it to your Home Screen. Free days you have not used wait for you, up to 60 days from the first game.</p>
   <div class="pw-ovvid" id="pwSignVidWrap"><video id="pwSignVid" muted playsinline preload="none" controls poster="/img/a2hs-iphone-poster.jpg" aria-label="Video: the four taps that put Mojialand on your Home Screen"><source src="/img/a2hs-iphone.mp4" type="video/mp4"></video></div>
   <div class="pw-steps">
     <div><b aria-hidden="true">⬆️</b>In Safari, tap the Share button</div>
@@ -4699,7 +4699,7 @@ const pay=(function(){
       gifts7=d; return d; }catch(e){ return {error:'No connection. Please try again.'}; } }
   function paintGifts7(el,d){ if(d.error){ el.innerHTML='<h4>🎁 Give 3 friends 7 free days</h4><p>'+d.error.replace(/</g,'&lt;')+'</p>'; return; }
     const forever=d.kind==='forever', left=Math.max(0,(d.cap||21)-(d.reward_days||0));
-    let h='<h4>🎁 Give 3 friends 7 free days</h4><p>Each gift works once, within 30 days, on a device with no earlier Mojialand pass or gift.'+(forever?'':' When a friend turns one on, you get 7 more days of play, up to '+(d.cap||21)+'.')+'</p>';
+    let h='<h4>🎁 Give 3 friends 7 free days</h4><p>Each gift works once, within 30 days, on a device with no earlier Mojialand pass or gift.'+(forever?'':' When a friend turns one on, you get 7 more free days, up to '+(d.cap||21)+'.')+'</p>';
     if(!forever) h+='<p class="pw-giftreward">Bonus days earned: '+(d.reward_days||0)+' of '+(d.cap||21)+(left?'':' (all earned)')+'</p>';
     d.gifts.forEach((g,i)=>{ h+='<div class="pw-gift1" data-i="'+i+'"><b>Gift '+(i+1)+'</b>'+(g.state==='ready'?'<div class="pw-giftbtns"><button class="pw-giftshare" type="button" data-g="share">Share</button><button class="pw-giftcopy" type="button" data-g="copy">Copy link</button></div><span class="pw-giftlink"></span>':g.state==='used'?'<span>A friend turned this one on. Thank you!</span>':'<span>This gift expired.</span>')+'</div>'; });
     el.innerHTML=h;
@@ -4802,7 +4802,7 @@ const pay=(function(){
     if(passOn(p)&&p.kind==='forever') h='<b>Forever pass on</b><span>Code '+p.code+'</span>';
     else if(passOn(p)){ const m=Math.max(0,Math.ceil((p.ends_at-Date.now())/MIN)); const label={'48h':'48-hour pass on','30d':'30-day pass on','90d':'90-day pass on','7d':'Gift days on','holder':'Free days on'}[p.kind]||'Pass on'; h='<b>'+label+'</b><span>Ends '+fmtT(p.ends_at)+(m<=60?' ('+m+' min left)':'')+(p.code?' · Code '+p.code:'')+'</span>'+(p.kind==='holder'?'<span>Your free week plus bonus days from gifts. Then '+SETTINGS.daily_minutes+' minutes a day.</span>':''); }
     else if(graceOn()){ const m=Math.max(1,Math.ceil((graceInfo().until-Date.now())/MIN)); h='<b>Your pass is on its way</b><span>Payment received. Free play for '+m+' more min while it arrives. Your code also comes by email.</span>'; }
-    else if(inFreeWeek()){ const n=daysLeft(); h=passOffLine()+'<b>Free week</b><span>'+(n?n+' play day'+(n===1?'':'s')+' left.':'Today is the last free play day.')+' Every game, no limits.</span><span>Free play days wait until '+fmtD(winEnd())+'. Then '+SETTINGS.daily_minutes+' minutes a day.</span>'+(standalone()&&guOffer(p)?'<span>Paid already? Type the code from your email under Have a code? below.</span>':''); }
+    else if(inFreeWeek()){ const n=daysLeft(); h=passOffLine()+'<b>Free week</b><span>'+(n?n+' play day'+(n===1?'':'s')+' left.':'Today is the last free play day.')+' Every game, no limits.</span><span>Unused free days end '+fmtD(winEnd())+'. Then '+SETTINGS.daily_minutes+' minutes a day.</span>'+(standalone()&&guOffer(p)?'<span>Paid already? Type the code from your email under Have a code? below.</span>':''); }
     else { const s=Math.ceil(freeLeft()/1000); h=passOffLine()+'<b>Free play</b><span>'+SETTINGS.daily_minutes+' minutes a day. Resets each morning.</span><span>Left today: '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+'</span>'+(standalone()&&guOffer(p)?'<span>Paid already? Type the code from your email under Have a code? below.</span>':''); }
     if(STAGING_HOST){ h+='<span style="opacity:.6">Staging check: '+(standalone()?'Home Screen app':'browser')+' · opened with pass in address: '+dbgRestore+' · address carries pass now: '+(/restore=/.test(location.search)?'yes':'no')+' · free week day '+dayNum()+' · play days '+playDays().length+' of '+SETTINGS.free_days+'</span>'
       +'<span class="pw-stagedays">Staging test date: <button type="button" data-day="1">Day 1</button><button type="button" data-day="3">Day 3</button><button type="button" data-day="5">Day 5</button><button type="button" data-day="8">Day 8</button></span>'; }
