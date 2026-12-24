@@ -2764,7 +2764,7 @@ for (const [st, title] of [[403, 'This pass is on 5 devices'], [410, 'This link 
   check('1.7 #82 a second game the same day adds nothing', (await pd(page)).length === 1);
   await openGU(page);
   let st = await page.textContent('#pwStatus');
-  check('1.7 #82 Grown-ups: Free week, 6 play days left, every game, no limits, the window date, then 3 minutes a day', /Free week6 play days left\. Every game, no limits\./.test(st) && /Free play days wait until (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d+\. Then 3 minutes a day\./.test(st), st.slice(0, 160));
+  check('1.7 #82 Grown-ups: Free week, 6 play days left, every game, no limits, the window date, then 3 minutes a day', /Free week6 play days left\. Every game, no limits\./.test(st) && /Unused free days end (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d+\. Then 3 minutes a day\./.test(st), st.slice(0, 160));
   await page.screenshot({ path: path.join(SHOTS, 'gu-1.7-play-days.png') });
   await ctx.close();
   // open on day 1, skip 10 days, open again: 6 play days left
@@ -2859,7 +2859,7 @@ for (const [st, title] of [[403, 'This pass is on 5 devices'], [410, 'This link 
   { const ans = await page.getAttribute('#pwChoices', 'data-a'); await page.click('#pwChoices [data-n="' + ans + '"]'); }
   await page.waitForSelector('#pwOvSign:not(.hidden)');
   const card = await page.textContent('#pwOvSign');
-  check('1.7 #81 card: Take Mojialand home, the line, the iPhone video, 4 steps, Send the link to myself, Not now; no price', /Take Mojialand home/.test(card) && /Add it to your Home Screen and your free days wait for you\./.test(card) && await page.isVisible('#pwSignVidWrap') && /a2hs-iphone\.mp4/.test(await page.getAttribute('#pwSignVid source', 'src')) && (await page.locator('#pwOvSign .pw-steps > div').count()) === 4 && await page.isVisible('#pwSignSend') && /Not now/.test(card) && !/\$/.test(card));
+  check('1.7 #81 card: Take Mojialand home, the line, the iPhone video, 4 steps, Send the link to myself, Not now; no price', /Take Mojialand home/.test(card) && /Add it to your Home Screen\. Free days you have not used wait for you, up to 60 days from the first game\./.test(card) && await page.isVisible('#pwSignVidWrap') && /a2hs-iphone\.mp4/.test(await page.getAttribute('#pwSignVid source', 'src')) && (await page.locator('#pwOvSign .pw-steps > div').count()) === 4 && await page.isVisible('#pwSignSend') && /Not now/.test(card) && !/\$/.test(card));
   await page.waitForTimeout(500); await page.screenshot({ path: path.join(SHOTS, 'sign-card-390.png') });
   await page.click('#pwSignSend'); await page.waitForTimeout(200);
   const sh = await page.evaluate(() => window.__shared || []);
